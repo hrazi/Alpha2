@@ -1,4 +1,4 @@
-# Alpha2 · Ledgerline
+# Ledgerline
 
 [![Try the demo](https://img.shields.io/badge/Try%20the%20demo-hrazi.github.io%2FAlpha2-0F5D4C)](https://hrazi.github.io/Alpha2/)
 
