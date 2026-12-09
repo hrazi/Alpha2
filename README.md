@@ -1,6 +1,6 @@
 # Ledgerline
 
-[![Try the demo](https://img.shields.io/badge/Try%20the%20demo-hrazi.github.io%2FAlpha2-0F5D4C)](https://hrazi.github.io/Alpha2/)
+[![Try the demo](https://img.shields.io/badge/Try%20the%20demo-hrazi.github.io%2FLedgerline-0F5D4C)](https://hrazi.github.io/ledgerline/)
 
 Real Time Investment portfolio manager. Ledgerline drafts citation-first IC memos for PE and VC teams: every number links to its source, and unsourced claims are flagged.
 
