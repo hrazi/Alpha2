@@ -1,0 +1,223 @@
+<!-- title: Deals · Ledgerline -->
+<!-- nav: deals -->
+<!-- crumb: <li><a href="deals.html">Deals</a></li><li><span aria-current="page">Pipeline</span></li> -->
+<!-- actions: <a class="btn ghost" href="home.html">Today</a><a class="btn primary" href="workspace.html"><span class="long">Open Kestrel</span><span class="short" aria-hidden="true">Kestrel</span></a> -->
+<!-- label: Deals pipeline -->
+<!-- hint: Filter by stage with the chips, then open Kestrel, Heron, Osprey or Lark. The other eight deals are archive rows in this demo. -->
+<style>
+main.pg-deals{padding-bottom:240px}
+main.pg-deals .head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px}
+main.pg-deals h1{font-size:22px;font-weight:700;letter-spacing:-.022em;line-height:28px}
+main.pg-deals .head p{color:var(--mute);font-size:12.5px}
+main.pg-deals .chips{display:flex;flex-wrap:wrap;gap:6px}
+main.pg-deals .chip{height:40px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:12.5px;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+main.pg-deals .chip:hover{background:var(--surface2)}
+main.pg-deals .chip .n{font-size:11px;color:var(--mute);font-feature-settings:var(--tnum)}
+main.pg-deals .chip[aria-pressed=true]{background:var(--em-t);border-color:var(--em-o);color:var(--em)}
+main.pg-deals .chip[aria-pressed=true] .n{color:var(--em)}
+main.pg-deals .tw{overflow-x:auto}
+main.pg-deals table{width:100%;border-collapse:collapse;font-feature-settings:var(--tnum)}
+main.pg-deals th{font-size:11px;color:var(--mute);font-weight:500;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface2)}
+main.pg-deals td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:middle;white-space:nowrap}
+main.pg-deals tbody tr:last-child td{border-bottom:0}
+main.pg-deals .r{text-align:right}
+main.pg-deals .pj a{font-weight:600;color:var(--em);display:inline-flex;align-items:center;min-height:32px}
+main.pg-deals .pj a:hover{text-decoration:underline}
+main.pg-deals tr.arc td{color:var(--mute)}
+main.pg-deals tr.arc .pj span{font-weight:600;color:var(--ink2)}
+main.pg-deals .hint{font-size:10.5px;color:var(--faint-t);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;font-weight:500}
+main.pg-deals .ld{display:inline-flex;align-items:center;gap:6px}
+main.pg-deals .nx{color:var(--ink2)}
+main.pg-deals .nx .w{color:var(--amber);font-weight:600}
+main.pg-deals .tfoot{color:var(--mute);font-size:12px;padding:10px 12px;border-top:1px solid var(--line)}
+main.pg-deals .lbl{display:none}
+@media (max-width:820px){
+  main.pg-deals .tw{overflow:visible}
+  main.pg-deals table,main.pg-deals tbody,main.pg-deals tr,main.pg-deals td{display:block;width:auto}
+  main.pg-deals thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  main.pg-deals tbody tr{padding:12px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px}
+  main.pg-deals tbody tr[hidden]{display:none}
+  main.pg-deals tbody tr:last-child{border-bottom:0}
+  main.pg-deals td,main.pg-deals td.r{padding:0;border:0;white-space:normal;text-align:left}
+  main.pg-deals td.pj{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  main.pg-deals td.pj .co{color:var(--mute);font-weight:400}
+  main.pg-deals td.co-c{display:none}
+  main.pg-deals td.nxt,main.pg-deals td.ms{grid-column:1/-1}
+  main.pg-deals .lbl{display:block;font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;line-height:16px}
+}
+@media (min-width:821px){main.pg-deals td.pj .co{display:none}}
+</style>
+<main class="wrap pg-deals" id="main">
+  <div class="head">
+    <div>
+      <h1>Pipeline</h1>
+      <p>Halden Capital · Fund IV Growth Equity · 12 deals · as of Mon Dec 14, 2026</p>
+    </div>
+  </div>
+
+  <div class="chips" role="group" aria-label="Filter by stage">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">All <span class="n">12</span></button>
+    <button class="chip" type="button" data-f="screen" aria-pressed="false">Screen <span class="n">4</span></button>
+    <button class="chip" type="button" data-f="loi" aria-pressed="false">LOI <span class="n">1</span></button>
+    <button class="chip" type="button" data-f="cd" aria-pressed="false">CD <span class="n">1</span></button>
+    <button class="chip" type="button" data-f="ic" aria-pressed="false">IC <span class="n">1</span></button>
+    <button class="chip" type="button" data-f="portfolio" aria-pressed="false">Portfolio <span class="n">2</span></button>
+    <button class="chip" type="button" data-f="passed" aria-pressed="false">Passed <span class="n">3</span></button>
+  </div>
+
+  <section class="card" aria-labelledby="h-tbl">
+    <h2 id="h-tbl" class="sr-only">Deals</h2>
+    <div class="tw">
+      <table>
+        <thead><tr>
+          <th scope="col">Project</th><th scope="col">Company</th><th scope="col">Sector</th><th scope="col">Stage</th>
+          <th scope="col" class="r">Check / EV</th><th scope="col" class="r">ARR</th><th scope="col">Lead</th>
+          <th scope="col">Next step</th><th scope="col">Memo</th>
+        </tr></thead>
+        <tbody id="rows">
+          <tr data-s="cd">
+            <td class="pj"><a href="workspace.html">Kestrel</a><span class="co">Northwind Robotics</span></td>
+            <td class="co-c">Northwind Robotics</td>
+            <td><span class="lbl">Sector</span>Warehouse robotics</td>
+            <td><span class="lbl">Stage</span><span class="pill p-ok"><abbr title="Confirmatory diligence" style="text-decoration:none">CD</abbr></span></td>
+            <td class="r"><span class="lbl">Check</span>$45.0M</td>
+            <td class="r"><span class="lbl">ARR</span>$38.4M</td>
+            <td><span class="lbl">Lead</span><span class="ld"><span class="av" style="background:#334155" aria-hidden="true">PR</span>P. Raman</span></td>
+            <td class="nxt"><span class="lbl">Next step</span><span class="nx">IC · Thu Dec 17</span></td>
+            <td class="ms"><span class="lbl">Memo</span><span class="pill p-warn"><span class="d"></span>v7 · 3 flagged</span></td>
+          </tr>
+          <tr data-s="loi">
+            <td class="pj"><a href="deal.html?d=heron">Heron</a><span class="co">Corvid Health</span></td>
+            <td class="co-c">Corvid Health</td>
+            <td><span class="lbl">Sector</span>Healthcare RCM SaaS</td>
+            <td><span class="lbl">Stage</span><span class="pill p-em-o">LOI</span></td>
+            <td class="r"><span class="lbl">EV</span>$220M</td>
+            <td class="r"><span class="lbl">ARR</span>$24.1M</td>
+            <td><span class="lbl">Lead</span><span class="ld"><span class="av" style="background:#0F5D4C" aria-hidden="true">MK</span>M. Kim</span></td>
+            <td class="nxt"><span class="lbl">Next step</span><span class="nx">LOI due <span class="w">Tue Dec 22</span></span></td>
+            <td class="ms"><span class="lbl">Memo</span><span class="pill p-gray">LOI v2 · Draft</span></td>
+          </tr>
+          <tr data-s="ic">
+            <td class="pj"><a href="deal.html?d=osprey">Osprey</a><span class="co">Tessellate Data</span></td>
+            <td class="co-c">Tessellate Data</td>
+            <td><span class="lbl">Sector</span>Data observability</td>
+            <td><span class="lbl">Stage</span><span class="pill p-em-o">IC</span></td>
+            <td class="r"><span class="lbl">Check</span>$18.0M</td>
+            <td class="r"><span class="lbl">ARR</span>$11.2M</td>
+            <td><span class="lbl">Lead</span><span class="ld"><span class="av" style="background:#64748B" aria-hidden="true">JD</span>J. Doyle</span></td>
+            <td class="nxt"><span class="lbl">Next step</span><span class="nx">Clear 2 IC conditions · Jan 8</span></td>
+            <td class="ms"><span class="lbl">Memo</span><span class="pill p-ok"><span class="d"></span>v4 · Approved</span></td>
+          </tr>
+          <tr data-s="screen">
+            <td class="pj"><a href="deal.html?d=lark">Lark</a><span class="co">Fieldnote</span></td>
+            <td class="co-c">Fieldnote</td>
+            <td><span class="lbl">Sector</span>Construction field ops</td>
+            <td><span class="lbl">Stage</span><span class="pill p-gray">Screen</span></td>
+            <td class="r"><span class="lbl">Check</span>$8–12M</td>
+            <td class="r"><span class="lbl">ARR</span>$3.9M</td>
+            <td><span class="lbl">Lead</span><span class="ld"><span class="av" style="background:#7A5F35" aria-hidden="true">DK</span>D. K.</span></td>
+            <td class="nxt"><span class="lbl">Next step</span><span class="nx">Screen memo · Fri Dec 18</span></td>
+            <td class="ms"><span class="lbl">Memo</span><span class="pill p-gray">v1 · Not started</span></td>
+          </tr>
+          <tr data-s="screen" class="arc">
+            <td class="pj"><span>Wren</span><span class="hint">Not in demo</span><span class="co">Harbor Freight Tech</span></td>
+            <td class="co-c">Harbor Freight Tech</td>
+            <td><span class="lbl">Sector</span>Freight software</td>
+            <td><span class="lbl">Stage</span><span class="pill p-gray">Screen</span></td>
+            <td class="r"><span class="lbl">Check</span>$15M</td>
+            <td class="r"><span class="lbl">ARR</span>$6.8M</td>
+            <td><span class="lbl">Lead</span>M. Kim</td>
+            <td class="nxt"><span class="lbl">Next step</span>Mgmt call · Dec 16</td>
+            <td class="ms"><span class="lbl">Memo</span>None</td>
+          </tr>
+          <tr data-s="screen" class="arc">
+            <td class="pj"><span>Plover</span><span class="hint">Not in demo</span><span class="co">Quill Legal AI</span></td>
+            <td class="co-c">Quill Legal AI</td>
+            <td><span class="lbl">Sector</span>Legal AI</td>
+            <td><span class="lbl">Stage</span><span class="pill p-gray">Screen</span></td>
+            <td class="r"><span class="lbl">Check</span>$10M</td>
+            <td class="r"><span class="lbl">ARR</span>$2.7M</td>
+            <td><span class="lbl">Lead</span>D. K.</td>
+            <td class="nxt"><span class="lbl">Next step</span>Await data room · Jan</td>
+            <td class="ms"><span class="lbl">Memo</span>None</td>
+          </tr>
+          <tr data-s="screen" class="arc">
+            <td class="pj"><span>Avocet</span><span class="hint">Not in demo</span><span class="co">Ostara Energy</span></td>
+            <td class="co-c">Ostara Energy</td>
+            <td><span class="lbl">Sector</span>Grid software</td>
+            <td><span class="lbl">Stage</span><span class="pill p-gray">Screen</span></td>
+            <td class="r"><span class="lbl">Check</span>$20M</td>
+            <td class="r"><span class="lbl">ARR</span>$9.5M</td>
+            <td><span class="lbl">Lead</span>J. Doyle</td>
+            <td class="nxt"><span class="lbl">Next step</span>Partner read · Dec 21</td>
+            <td class="ms"><span class="lbl">Memo</span>None</td>
+          </tr>
+          <tr data-s="portfolio" class="arc">
+            <td class="pj"><span>Gannet</span><span class="hint">Archive</span><span class="co">Meridian Payments</span></td>
+            <td class="co-c">Meridian Payments</td>
+            <td><span class="lbl">Sector</span>B2B payments</td>
+            <td><span class="lbl">Stage</span><span class="pill p-gray">Portfolio</span></td>
+            <td class="r"><span class="lbl">Check</span>$30M</td>
+            <td class="r"><span class="lbl">ARR</span>$52.0M</td>
+            <td><span class="lbl">Lead</span>J. Doyle</td>
+            <td class="nxt"><span class="lbl">Next step</span>Q4 board · Jan 14</td>
+            <td class="ms"><span class="lbl">Memo</span>Closed 2025</td>
+          </tr>
+          <tr data-s="portfolio" class="arc">
+            <td class="pj"><span>Rook</span><span class="hint">Archive</span><span class="co">Kiln Manufacturing</span></td>
+            <td class="co-c">Kiln Manufacturing</td>
+            <td><span class="lbl">Sector</span>Manufacturing ERP</td>
+            <td><span class="lbl">Stage</span><span class="pill p-gray">Portfolio</span></td>
+            <td class="r"><span class="lbl">Check</span>$22M</td>
+            <td class="r"><span class="lbl">ARR</span>$17.3M</td>
+            <td><span class="lbl">Lead</span>M. Kim</td>
+            <td class="nxt"><span class="lbl">Next step</span>Monthly KPIs · Dec 20</td>
+            <td class="ms"><span class="lbl">Memo</span>Closed 2024</td>
+          </tr>
+          <tr data-s="passed" class="arc">
+            <td class="pj"><span>Finch</span><span class="hint">Archive</span><span class="co">Aldermoor Insurance</span></td>
+            <td class="co-c">Aldermoor Insurance</td>
+            <td><span class="lbl">Sector</span>Insurtech</td>
+            <td><span class="lbl">Stage</span><span class="pill p-gray">Passed</span></td>
+            <td class="r"><span class="lbl">EV</span>$140M</td>
+            <td class="r"><span class="lbl">ARR</span>$12.6M</td>
+            <td><span class="lbl">Lead</span>P. Raman</td>
+            <td class="nxt"><span class="lbl">Next step</span>Passed Nov 3 · loss ratios</td>
+            <td class="ms"><span class="lbl">Memo</span>Screen v2</td>
+          </tr>
+          <tr data-s="passed" class="arc">
+            <td class="pj"><span>Tern</span><span class="hint">Archive</span><span class="co">Brightline Logistics</span></td>
+            <td class="co-c">Brightline Logistics</td>
+            <td><span class="lbl">Sector</span>3PL software</td>
+            <td><span class="lbl">Stage</span><span class="pill p-gray">Passed</span></td>
+            <td class="r"><span class="lbl">Check</span>$25M</td>
+            <td class="r"><span class="lbl">ARR</span>$8.1M</td>
+            <td><span class="lbl">Lead</span>M. Kim</td>
+            <td class="nxt"><span class="lbl">Next step</span>Passed Oct 17 · valuation</td>
+            <td class="ms"><span class="lbl">Memo</span>LOI v1</td>
+          </tr>
+          <tr data-s="passed" class="arc">
+            <td class="pj"><span>Shrike</span><span class="hint">Archive</span><span class="co">Polar Security</span></td>
+            <td class="co-c">Polar Security</td>
+            <td><span class="lbl">Sector</span>Cloud security</td>
+            <td><span class="lbl">Stage</span><span class="pill p-gray">Passed</span></td>
+            <td class="r"><span class="lbl">Check</span>$35M</td>
+            <td class="r"><span class="lbl">ARR</span>$21.4M</td>
+            <td><span class="lbl">Lead</span>J. Doyle</td>
+            <td class="nxt"><span class="lbl">Next step</span>Passed Sep 29 · NRR trend</td>
+            <td class="ms"><span class="lbl">Memo</span>IC v3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tfoot" id="ct" aria-live="polite">Showing 12 of 12 deals · figures illustrative</p>
+  </section>
+</main>
+<script>
+(function(){var cs=document.querySelectorAll('main.pg-deals .chip'),rs=document.querySelectorAll('#rows tr'),ct=document.getElementById('ct');
+var n={all:rs.length};rs.forEach(function(r){n[r.dataset.s]=(n[r.dataset.s]||0)+1});
+cs.forEach(function(c){c.querySelector('.n').textContent=n[c.dataset.f]||0;c.addEventListener('click',function(){var f=c.dataset.f,k=0;
+cs.forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});
+rs.forEach(function(r){var on=f==='all'||r.dataset.s===f;r.hidden=!on;if(on)k++});
+ct.textContent='Showing '+k+' of '+rs.length+' deals · figures illustrative'})})})();
+</script>

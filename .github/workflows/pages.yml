@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "design/reference/**"
+      - "demo/**"
       - "scripts/build_demo.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:

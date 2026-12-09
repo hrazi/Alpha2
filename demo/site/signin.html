@@ -1,0 +1,64 @@
+<!-- title: Sign in · Ledgerline -->
+<!-- label: Sign in -->
+<!-- hint: Press any sign-in button. The demo signs you in as Priya Raman at Halden Capital and opens the app home. -->
+<style>
+main.pg-signin{padding:72px 0 220px;display:flex;justify-content:center}
+main.pg-signin .box{width:100%;max-width:400px}
+main.pg-signin .box h1{font-size:32px;line-height:1.15;margin:16px 0 8px}
+main.pg-signin .box > p.lede{font-size:15px}
+main.pg-signin form{margin-top:32px;padding:32px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+main.pg-signin label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
+main.pg-signin input[type=email]{width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line-h);border-radius:6px;background:var(--paper);color:var(--ink);font:400 15px/1.4 Inter,system-ui,sans-serif}
+main.pg-signin input[type=email]:focus-visible{outline:2px solid var(--em);outline-offset:1px;border-color:var(--em)}
+main.pg-signin .btn{width:100%;min-height:44px}
+main.pg-signin .btn.primary{margin-top:16px}
+main.pg-signin .or{display:flex;align-items:center;gap:12px;margin:24px 0 16px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+main.pg-signin .or::before,main.pg-signin .or::after{content:"";flex:1;height:1px;background:var(--line)}
+main.pg-signin .alt{display:grid;gap:8px}
+main.pg-signin .alt .btn{justify-content:flex-start;gap:12px}
+main.pg-signin .mono{width:22px;height:22px;border-radius:4px;border:1px solid var(--line-h);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink);flex:none}
+main.pg-signin .demo{margin-top:20px;font-size:12px;color:var(--mute);line-height:1.5}
+main.pg-signin .state{margin-top:16px;font-size:13px;color:var(--em);font-weight:600;display:flex;align-items:center;gap:8px;min-height:20px}
+main.pg-signin .state[hidden]{display:none}
+main.pg-signin .spin{width:12px;height:12px;border-radius:50%;border:2px solid var(--em-t);border-top-color:var(--em);flex:none}
+@media (prefers-reduced-motion:no-preference){main.pg-signin .spin{animation:pgsi-spin .8s linear infinite}}
+@keyframes pgsi-spin{to{transform:rotate(360deg)}}
+main.pg-signin form.busy .btn{opacity:.6;pointer-events:none}
+main.pg-signin .req{margin-top:24px;font-size:14px;color:var(--body);text-align:center}
+main.pg-signin .req a{color:var(--em);font-weight:600;display:inline-flex;align-items:center;min-height:40px}
+@media (max-width:640px){
+  main.pg-signin{padding-top:40px}
+  main.pg-signin form{padding:24px 16px}
+}
+</style>
+<main id="main" class="pg-signin" tabindex="-1">
+  <div class="box">
+    <p class="eyebrow">Sign in</p>
+    <h1>Welcome back to Ledgerline.</h1>
+    <p class="lede">Use your work email. We will route you to your firm's single sign-on.</p>
+    <form id="si-form" novalidate>
+      <label for="si-email">Work email</label>
+      <input id="si-email" name="email" type="email" autocomplete="email" value="priya.raman@haldencap.example" required>
+      <button class="btn primary" type="submit" data-via="SSO">Continue with SSO</button>
+      <p class="or">or</p>
+      <div class="alt">
+        <button class="btn secondary" type="submit" data-via="Microsoft"><span class="mono" aria-hidden="true">M</span>Continue with Microsoft</button>
+        <button class="btn secondary" type="submit" data-via="Google"><span class="mono" aria-hidden="true">G</span>Continue with Google</button>
+      </div>
+      <p class="state" id="si-state" role="status" hidden><span class="spin" aria-hidden="true"></span><span>Signing you in to Halden Capital (demo)…</span></p>
+      <p class="demo">Demo: no account needed, any email works.</p>
+    </form>
+    <p class="req">No account? <a href="request-demo.html">Request access</a></p>
+  </div>
+</main>
+<script>
+(function(){
+  var f=document.getElementById('si-form'),s=document.getElementById('si-state');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(f.classList.contains('busy'))return;
+    f.classList.add('busy');s.hidden=false;
+    setTimeout(function(){location.href='home.html';},900);
+  });
+})();
+</script>

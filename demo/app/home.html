@@ -1,0 +1,143 @@
+<!-- title: Today · Ledgerline -->
+<!-- nav: home -->
+<!-- crumb: <li><a href="home.html">Home</a></li><li><span aria-current="page">Today</span></li> -->
+<!-- label: Today -->
+<!-- hint: Start from what needs you: the 3 flagged Kestrel claims open the memo editor, and every activity row links to the audit trail. -->
+<style>
+main.pg-home{padding-bottom:240px}
+main.pg-home .greet{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 16px}
+main.pg-home .eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-ink)}
+main.pg-home h1{font-size:22px;font-weight:700;letter-spacing:-.022em;line-height:28px}
+main.pg-home .greet p{color:var(--mute);font-size:12.5px}
+main.pg-home .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+main.pg-home .fig{padding:10px 16px;display:block;min-height:40px}
+main.pg-home .fig+.fig{border-left:1px solid var(--line)}
+main.pg-home a.fig:hover{background:var(--surface2)}
+main.pg-home .fig .k{display:block;font-size:10.5px;color:var(--mute);font-weight:500;text-transform:uppercase;letter-spacing:.06em;line-height:16px}
+main.pg-home .fig .v{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:30px;font-feature-settings:var(--tnum);font-variant-numeric:tabular-nums}
+main.pg-home .fig .v small{font-size:12px;font-weight:500;color:var(--mute);margin-left:6px;letter-spacing:0}
+main.pg-home .fig.warn .v{color:var(--amber)}
+main.pg-home .cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+main.pg-home .col{display:flex;flex-direction:column;gap:16px;min-width:0}
+main.pg-home .ch .ct{font-size:11px;color:var(--mute);font-feature-settings:var(--tnum)}
+main.pg-home ul{list-style:none}
+main.pg-home .act{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;min-height:56px;border-top:1px solid var(--line2)}
+main.pg-home li:first-child>.act{border-top:0}
+main.pg-home .act:hover{background:var(--surface2)}
+main.pg-home .act .bar{width:3px;height:28px;border-radius:2px;background:var(--em)}
+main.pg-home .act.w .bar{background:var(--amber)}
+main.pg-home .act b{font-weight:600;display:block;line-height:18px}
+main.pg-home .act span.s{display:block;color:var(--mute);font-size:12px;line-height:18px}
+main.pg-home .act .go{font-size:12px;font-weight:600;color:var(--em);white-space:nowrap}
+main.pg-home table{width:100%;border-collapse:collapse}
+main.pg-home th{font-size:11px;color:var(--mute);font-weight:500;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:8px 16px;border-bottom:1px solid var(--line)}
+main.pg-home td{padding:8px 16px;border-bottom:1px solid var(--line2);vertical-align:top}
+main.pg-home tr:last-child td{border-bottom:0}
+main.pg-home .r{text-align:right}
+main.pg-home td.r{font-weight:600}
+main.pg-home td a{color:var(--em);font-weight:600;display:inline-block;padding:2px 0}
+main.pg-home td a:hover{text-decoration:underline}
+main.pg-home td .m{color:var(--mute)}
+main.pg-home .feed li{display:grid;grid-template-columns:44px 24px minmax(0,1fr);gap:10px;align-items:start;padding:10px 16px;border-top:1px solid var(--line2)}
+main.pg-home .feed li:first-child{border-top:0}
+main.pg-home .feed time{font-size:11.5px;color:var(--mute);line-height:24px;font-feature-settings:var(--tnum)}
+main.pg-home .feed p{line-height:18px;padding-top:3px}
+main.pg-home .feed p a{color:var(--em);font-weight:600}
+main.pg-home .feed p a:hover{text-decoration:underline}
+main.pg-home .ic{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line2)}
+main.pg-home .ic:first-child{border-top:0}
+main.pg-home .cal{border:1px solid var(--line);border-radius:6px;text-align:center;line-height:1.1;padding:4px 0;font-feature-settings:var(--tnum)}
+main.pg-home .cal span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+main.pg-home .cal b{font-size:18px;font-weight:700}
+main.pg-home .ic.done{color:var(--mute)}
+main.pg-home .ic.done .cal b{color:var(--mute)}
+main.pg-home .ic a.t{font-weight:600;color:var(--ink)}
+main.pg-home .ic a.t:hover{color:var(--em)}
+main.pg-home .ic .s{font-size:12px;color:var(--mute);display:block}
+@media (max-width:1100px){main.pg-home .cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+  main.pg-home .figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
+  main.pg-home .fig{background:var(--card)}
+  main.pg-home .fig+.fig{border-left:0}
+  main.pg-home .act{padding:10px 12px;grid-template-columns:4px minmax(0,1fr)}
+  main.pg-home .act .go{grid-column:2}
+  main.pg-home th,main.pg-home td{padding:8px 12px}
+  main.pg-home .hide-s{display:none}
+  main.pg-home .feed li{padding:10px 12px;grid-template-columns:40px minmax(0,1fr)}
+  main.pg-home .feed .av{display:none}
+}
+</style>
+<main class="wrap pg-home" id="main">
+  <div class="greet">
+    <div>
+      <p class="eyebrow">Monday, December 14 · Halden Capital Fund IV</p>
+      <h1>Good morning, Priya</h1>
+    </div>
+    <p>Kestrel goes to IC on Thursday. Three claims in memo v7 still need a source.</p>
+  </div>
+
+  <div class="figs" role="group" aria-label="Today at a glance">
+    <a class="fig" href="deals.html"><span class="k">Active deals</span><span class="v">4<small>of 12</small></span></a>
+    <a class="fig" href="workspace.html"><span class="k">Kestrel IC</span><span class="v">3 days<small>Thu Dec 17</small></span></a>
+    <a class="fig warn" href="gaps.html"><span class="k">Open info gaps</span><span class="v">7<small>5 on Kestrel</small></span></a>
+    <a class="fig warn" href="memo.html"><span class="k">Flagged claims</span><span class="v">3<small>of 142</small></span></a>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <section class="card" aria-labelledby="h-needs">
+        <div class="ch"><h2 id="h-needs">Needs you</h2><span class="ct">4 items</span></div>
+        <ul>
+          <li><a class="act w" href="memo.html"><span class="bar" aria-hidden="true"></span><span><b>Resolve 3 flagged claims in the Kestrel IC memo</b><span class="s">v7 · 139 of 142 claims cited · flagged in Market and Unit economics</span></span><span class="go">Open memo</span></a></li>
+          <li><a class="act w" href="gaps.html"><span class="bar" aria-hidden="true"></span><span><b>Close 5 Kestrel information gaps</b><span class="s">Cohort churn by vintage, FY25 bookings bridge, top-10 renewal terms and 2 more</span></span><span class="go">Review gaps</span></a></li>
+          <li><a class="act" href="deal.html?d=heron"><span class="bar" aria-hidden="true"></span><span><b>Heron LOI due Tue Dec 22</b><span class="s">Corvid Health · EV $220M · LOI memo v2 in draft with Marcus Kim</span></span><span class="go">Open Heron</span></a></li>
+          <li><a class="act" href="memo-history.html"><span class="bar" aria-hidden="true"></span><span><b>Reply to M. Chen's review comments</b><span class="s">6 comments on Kestrel memo v6 → v7 · 2 on the QoE adjustments</span></span><span class="go">See changes</span></a></li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="h-pipe">
+        <div class="ch"><h2 id="h-pipe">Pipeline by stage</h2><a class="r" href="deals.html">All 12 deals</a></div>
+        <table>
+          <thead><tr><th scope="col">Stage</th><th scope="col" class="r">Deals</th><th scope="col">Active</th></tr></thead>
+          <tbody>
+            <tr><td>Screen</td><td class="r">4</td><td><a href="deal.html?d=lark">Lark</a> <span class="m">· Wren, Plover, Avocet</span></td></tr>
+            <tr><td>LOI</td><td class="r">1</td><td><a href="deal.html?d=heron">Heron</a> <span class="m hide-s">· due Dec 22</span></td></tr>
+            <tr><td><abbr title="Confirmatory diligence" style="text-decoration:none">CD</abbr></td><td class="r">1</td><td><a href="workspace.html">Kestrel</a> <span class="m hide-s">· IC Dec 17</span></td></tr>
+            <tr><td>IC</td><td class="r">1</td><td><a href="deal.html?d=osprey">Osprey</a> <span class="m hide-s">· approved w/ conditions</span></td></tr>
+            <tr><td>Portfolio</td><td class="r">2</td><td><span class="m">Gannet, Rook</span></td></tr>
+            <tr><td>Passed</td><td class="r">3</td><td><span class="m">Finch, Tern, Shrike</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card" aria-labelledby="h-up">
+        <div class="ch"><h2 id="h-up">Upcoming ICs</h2></div>
+        <div class="ic">
+          <div class="cal"><span>Thu</span><b>17</b></div>
+          <div><a class="t" href="workspace.html">Project Kestrel · Series C</a><span class="s">Northwind Robotics · $45.0M lead · memo v7 in review</span></div>
+          <span class="pill p-warn"><span class="d"></span>3 flagged</span>
+        </div>
+        <div class="ic done">
+          <div class="cal"><span>Thu</span><b>10</b></div>
+          <div><a class="t" href="deal.html?d=osprey">Project Osprey · Series B ext.</a><span class="s">Tessellate Data · approved with conditions</span></div>
+          <span class="pill p-ok"><span class="d"></span>Done</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-feed">
+        <div class="ch"><h2 id="h-feed">Recent activity</h2><a class="r" href="audit.html">Audit trail</a></div>
+        <ol class="feed">
+          <li><time datetime="2026-12-14T09:42">09:42</time><span class="av" style="background:#475569" aria-hidden="true">MC</span><p>M. Chen left 2 comments on <a href="audit.html">Kestrel memo v7 · QoE section</a></p></li>
+          <li><time datetime="2026-12-14T09:18">09:18</time><span class="av" style="background:#334155" aria-hidden="true">PR</span><p>You regenerated <a href="audit.html">Kestrel memo v7</a> · 142 claims, 3 flagged</p></li>
+          <li><time datetime="2026-12-14T08:55">08:55</time><span class="av" style="background:#0F5D4C" aria-hidden="true">MK</span><p>Marcus Kim uploaded <a href="audit.html">Corvid_QoE_draft.pdf</a> to Heron · 64 pp indexed</p></li>
+          <li><time datetime="2026-12-14T08:31">08:31</time><span class="av" style="background:#7A5F35" aria-hidden="true">DK</span><p>Daniel K. requested the cohort file from Fieldnote for <a href="audit.html">Lark screening</a></p></li>
+          <li><time datetime="2026-12-13T17:06">Sun</time><span class="av" style="background:#334155" aria-hidden="true">PR</span><p>You sent 4 gap requests to Lazard (Elise Varga) on <a href="audit.html">Kestrel</a></p></li>
+          <li><time datetime="2026-12-11T16:20">Fri</time><span class="av" style="background:#64748B" aria-hidden="true">JD</span><p>Jane Doyle recorded IC conditions on <a href="audit.html">Osprey memo v4</a></p></li>
+          <li><time datetime="2026-12-11T11:02">Fri</time><span class="av" style="background:#334155" aria-hidden="true">PR</span><p>You indexed Kroll <a href="audit.html">QoE_Report.pdf</a> · Kestrel now 1,284 pp</p></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</main>

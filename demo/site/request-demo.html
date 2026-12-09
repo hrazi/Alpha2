@@ -1,0 +1,122 @@
+<!-- title: Request a demo · Ledgerline -->
+<!-- label: Request a demo -->
+<!-- hint: Fill in the form and submit. Nothing is sent; you get a thank-you state with links into the product. -->
+<style>
+main.pg-rd{padding-bottom:220px}
+main.pg-rd .grid{display:grid;grid-template-columns:minmax(0,528fr) minmax(0,672fr);column-gap:80px;padding-top:56px;align-items:start}
+main.pg-rd .lede{max-width:488px}
+main.pg-rd .proof{list-style:none;margin-top:40px;border-top:1px solid var(--ink)}
+main.pg-rd .proof li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+main.pg-rd .proof b{font-size:24px;font-weight:600;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+main.pg-rd .proof span{font-size:14px;line-height:1.55;color:var(--body)}
+main.pg-rd blockquote{margin-top:40px;padding-left:24px;border-left:1px solid var(--brass)}
+main.pg-rd blockquote p{font-size:17px;line-height:1.55;color:var(--ink);letter-spacing:-.005em;text-wrap:pretty}
+main.pg-rd blockquote footer{padding:0;margin-top:12px;font-size:13px;color:var(--mute)}
+main.pg-rd blockquote footer b{color:var(--ink);font-weight:600}
+main.pg-rd .fn2{font-size:11px;color:var(--mute);margin-top:24px}
+main.pg-rd .panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:40px}
+main.pg-rd .panel h2{font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+main.pg-rd .panel .pl{font-size:14px;color:var(--mute);margin-top:4px}
+main.pg-rd form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px;margin-top:32px}
+main.pg-rd .f{display:flex;flex-direction:column;gap:8px;min-width:0}
+main.pg-rd .f.full{grid-column:1/-1}
+main.pg-rd label{font-size:13px;font-weight:600;color:var(--ink)}
+main.pg-rd label .o{font-weight:400;color:var(--mute)}
+main.pg-rd input,main.pg-rd select,main.pg-rd textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line-h);border-radius:6px;background:var(--paper);color:var(--ink);font:400 15px/1.4 Inter,system-ui,sans-serif}
+main.pg-rd textarea{min-height:112px;resize:vertical}
+main.pg-rd input:focus-visible,main.pg-rd select:focus-visible,main.pg-rd textarea:focus-visible{outline:2px solid var(--em);outline-offset:1px;border-color:var(--em)}
+main.pg-rd form.tried :invalid{border-color:var(--amber)}
+main.pg-rd .sub2{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:8px}
+main.pg-rd .sub2 .btn{min-height:48px;padding:0 24px;font-size:15px}
+main.pg-rd .sub2 small{font-size:12px;color:var(--mute);line-height:1.5;flex:1;min-width:200px}
+main.pg-rd .thanks[hidden]{display:none}
+main.pg-rd .thanks h2{font-size:26px;line-height:1.2;margin-top:16px}
+main.pg-rd .thanks p:not(.eyebrow){font-size:15px;line-height:1.6;color:var(--body);margin-top:12px}
+main.pg-rd .thanks .ctas{margin-top:32px}
+@media (max-width:1279px){main.pg-rd .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}main.pg-rd .panel{padding:32px}}
+@media (max-width:900px){main.pg-rd .grid{grid-template-columns:minmax(0,1fr);row-gap:48px}}
+@media (max-width:640px){
+  main.pg-rd .grid{padding-top:32px}
+  main.pg-rd .panel{padding:24px 16px}
+  main.pg-rd form{grid-template-columns:minmax(0,1fr)}
+  main.pg-rd .sub2 .btn{width:100%}
+  main.pg-rd .proof li{grid-template-columns:88px minmax(0,1fr)}
+}
+</style>
+<main id="main" class="pg-rd" tabindex="-1">
+  <div class="grid">
+    <section aria-labelledby="rd-h">
+      <p class="eyebrow">Request a demo</p>
+      <h1 id="rd-h">Bring a redacted CIM. Watch every claim get its source.</h1>
+      <p class="lede">A 30-minute working session with your deal team. We draft a memo section on your own materials and show you the page or cell behind every figure.</p>
+      <ul class="proof" aria-label="Proof points">
+        <li><b>139/142</b><span>claims in the Kestrel IC memo cited to a page or cell; the other 3 flagged for review, not guessed.<sup>¹</sup></span></li>
+        <li><b>1,284</b><span>data-room pages indexed per deal, across CIM, model, QoE and customer contracts.<sup>¹</sup></span></li>
+        <li><b>0</b><span>customer documents used for model training, on every plan.</span></li>
+      </ul>
+      <blockquote>
+        <p>"Our partners stopped asking where a number came from. They click it and see the page."</p>
+        <footer><b>Jane Doyle</b>, Partner, Halden Capital<sup>¹</sup></footer>
+      </blockquote>
+      <p class="fn2"><sup>¹</sup> Illustrative. Halden Capital and its people are fictional.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="rf-h">
+      <div id="rd-formwrap">
+        <h2 id="rf-h">Tell us about your fund</h2>
+        <p class="pl">All fields except the last are required. We reply within one business day.</p>
+        <form id="rd-form">
+          <div class="f"><label for="rd-name">Full name</label><input id="rd-name" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="rd-email">Work email</label><input id="rd-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="f"><label for="rd-firm">Firm</label><input id="rd-firm" name="firm" autocomplete="organization" required></div>
+          <div class="f"><label for="rd-role">Role</label>
+            <select id="rd-role" name="role" required>
+              <option value="">Select a role</option>
+              <option>Partner or Managing Director</option>
+              <option>Principal or VP</option>
+              <option>Associate or Analyst</option>
+              <option>Operating Partner</option>
+              <option>COO, CFO or IR</option>
+              <option>CISO or IT</option>
+            </select></div>
+          <div class="f full"><label for="rd-size">Fund size</label>
+            <select id="rd-size" name="size" required>
+              <option value="">Select current fund size</option>
+              <option>Under $250M</option>
+              <option>$250M to $1B</option>
+              <option>$1B to $5B</option>
+              <option>Over $5B</option>
+            </select></div>
+          <div class="f full"><label for="rd-want">What do you want to see? <span class="o">(optional)</span></label>
+            <textarea id="rd-want" name="want" placeholder="For example: how flagged claims are reviewed before IC, or how the QoE ties to the model."></textarea></div>
+          <div class="sub2">
+            <button class="btn primary" type="submit">Request a demo <span class="arrow" aria-hidden="true">→</span></button>
+            <small>Demo site: nothing is sent or stored.</small>
+          </div>
+        </form>
+      </div>
+      <div class="thanks" id="rd-thanks" hidden tabindex="-1">
+        <p class="eyebrow">Request received</p>
+        <h2 id="rd-th"></h2>
+        <p>In the real product, a solutions engineer would reply within one business day. Until then, explore the demo workspace for Project Kestrel.</p>
+        <div class="ctas">
+          <a class="btn primary" href="index.html">Take the product tour <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn secondary" href="workspace.html">Open the deal workspace</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  var f=document.getElementById('rd-form'),t=document.getElementById('rd-thanks');
+  f.querySelector('[type=submit]').addEventListener('click',function(){f.classList.add('tried');});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=(f.elements.name.value||'').trim().split(/\s+/)[0]||'there';
+    document.getElementById('rd-th').textContent='Thanks, '+name+'. This is a demo, so nothing was sent.';
+    document.getElementById('rd-formwrap').hidden=true;
+    t.hidden=false;t.focus();
+  });
+})();
+</script>
