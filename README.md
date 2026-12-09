@@ -6,7 +6,7 @@ Real Time Investment portfolio manager. Ledgerline drafts citation-first IC memo
 
 ## Try the demo
 
-**[hrazi.github.io/Alpha2](https://hrazi.github.io/Ledgerline/)** is a 3-step guided tour in your browser, with nothing to install:
+**[hrazi.github.io/Ledgerline](https://hrazi.github.io/Ledgerline/)** is a 3-step guided tour in your browser, with nothing to install:
 
 1. **Meet Ledgerline**: the landing page.
 2. **Ask the data room**: cited answers, an information-gaps checklist, and unverified claims marked in amber.
