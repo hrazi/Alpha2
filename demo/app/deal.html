@@ -1,0 +1,157 @@
+<!-- title: Deal · Ledgerline -->
+<!-- nav: -->
+<!-- crumb: <li><a href="deals.html">Deals</a></li><li><span aria-current="page">Project Heron</span></li> -->
+<!-- actions: <a class="btn ghost" href="deals.html">All deals</a><a class="btn primary" href="memos.html"><span class="long">All memos</span><span class="short" aria-hidden="true">Memos</span></a> -->
+<!-- label: Deal page -->
+<!-- hint: Each numbered citation opens the source page. Switch deals in the sidebar: Heron is at LOI, Osprey is post-IC, Lark is still in screening. -->
+<style>
+main.pg-deal{padding-bottom:240px}
+main.pg-deal .dh{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+main.pg-deal .dh .eb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-ink)}
+main.pg-deal .dh h1{font-size:22px;font-weight:700;letter-spacing:-.022em;line-height:28px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+main.pg-deal .dh .sub{color:var(--mute);font-size:12.5px;line-height:20px}
+main.pg-deal .dh .rt{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+main.pg-deal .lead{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px}
+main.pg-deal .lead span.x{color:var(--mute);display:block;font-size:11px}
+main.pg-deal .dh .btn{height:40px}
+main.pg-deal .demo-note{font-size:12px;color:var(--em-ink);background:var(--em-t);border-radius:6px;padding:8px 12px}
+main.pg-deal .kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden}
+main.pg-deal .kpi div{padding:8px 16px}
+main.pg-deal .kpi div+div{border-left:1px solid var(--line)}
+main.pg-deal .kpi dt{font-size:10.5px;color:var(--mute);font-weight:500;text-transform:uppercase;letter-spacing:.06em;line-height:16px}
+main.pg-deal .kpi dd{font-weight:600;font-size:17px;line-height:24px;letter-spacing:-.01em;font-feature-settings:var(--tnum);font-variant-numeric:tabular-nums}
+main.pg-deal .kpi dd.w{color:var(--amber)}
+main.pg-deal .kpi dd small{font-size:11px;font-weight:500;color:var(--mute);margin-left:4px}
+main.pg-deal .g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+main.pg-deal .col{display:flex;flex-direction:column;gap:16px;min-width:0}
+main.pg-deal .bd{padding:12px 16px}
+main.pg-deal ol,main.pg-deal ul{list-style:none}
+main.pg-deal .th li{padding:8px 0 8px 22px;position:relative;line-height:20px;border-top:1px solid var(--line2)}
+main.pg-deal .th li:first-child{border-top:0;padding-top:0}
+main.pg-deal .th li::before{content:"";position:absolute;left:4px;top:15px;width:6px;height:6px;border-radius:2px;background:var(--em)}
+main.pg-deal .th li:first-child::before{top:7px}
+main.pg-deal .th li.u::before{background:var(--amber)}
+main.pg-deal a.c{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 4px;margin-left:2px;border-radius:4px;background:var(--em-t);color:var(--em);font-size:10.5px;font-weight:700;vertical-align:1px;font-feature-settings:var(--tnum)}
+main.pg-deal a.c:hover{background:var(--em);color:var(--on-em)}
+main.pg-deal .uv{color:var(--amber);font-weight:600;font-size:11px;margin-left:4px;white-space:nowrap}
+main.pg-deal .rk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 16px;border-top:1px solid var(--line2);align-items:start}
+main.pg-deal .rk li:first-child{border-top:0}
+main.pg-deal .rk b{font-weight:600;line-height:18px}
+main.pg-deal .rk p{color:var(--mute);font-size:12px;line-height:18px;grid-column:1}
+main.pg-deal .rk li.u{background:var(--amber-t);box-shadow:inset 3px 0 0 var(--amber)}
+main.pg-deal table{width:100%;border-collapse:collapse;font-feature-settings:var(--tnum)}
+main.pg-deal th{font-size:11px;color:var(--mute);font-weight:500;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:8px 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+main.pg-deal td{padding:8px 16px;border-bottom:1px solid var(--line2);vertical-align:middle}
+main.pg-deal tr:last-child td{border-bottom:0}
+main.pg-deal .r{text-align:right}
+main.pg-deal td a{color:var(--ink);font-weight:600;display:inline-block;padding:3px 0;word-break:break-word}
+main.pg-deal td a:hover{color:var(--em);text-decoration:underline}
+main.pg-deal td .m{display:block;color:var(--mute);font-size:11.5px}
+main.pg-deal .tm li{display:flex;align-items:center;gap:10px;padding:8px 16px;border-top:1px solid var(--line2)}
+main.pg-deal .tm li:first-child{border-top:0}
+main.pg-deal .tm .n{font-size:11px;color:var(--mute);margin-left:auto;white-space:nowrap}
+main.pg-deal .tl{padding:12px 16px}
+main.pg-deal .tl li{display:grid;grid-template-columns:56px 12px minmax(0,1fr);gap:10px;position:relative;padding-bottom:12px}
+main.pg-deal .tl li:last-child{padding-bottom:0}
+main.pg-deal .tl time{font-size:11.5px;color:var(--mute);line-height:18px;font-feature-settings:var(--tnum)}
+main.pg-deal .tl i{width:9px;height:9px;border-radius:50%;margin-top:5px;border:2px solid var(--em);background:var(--card);position:relative;z-index:1}
+main.pg-deal .tl li.done i{background:var(--em)}
+main.pg-deal .tl li.nxt i{border-color:var(--amber)}
+main.pg-deal .tl li::after{content:"";position:absolute;left:70px;top:14px;bottom:-4px;width:1px;background:var(--line)}
+main.pg-deal .tl li:last-child::after{display:none}
+main.pg-deal .tl span{line-height:18px}
+main.pg-deal .tl li.nxt span{font-weight:600}
+main.pg-deal .nf{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:32px 24px;max-width:560px}
+main.pg-deal .nf h1{font-size:19px;font-weight:700;margin-bottom:6px}
+main.pg-deal .nf p{color:var(--mute);margin-bottom:16px}
+@media (max-width:1100px){main.pg-deal .g{grid-template-columns:minmax(0,1fr)}main.pg-deal .kpi{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}main.pg-deal .kpi div{background:var(--card)}main.pg-deal .kpi div+div{border-left:0}}
+@media (max-width:600px){
+  main.pg-deal .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  main.pg-deal .kpi div{padding:8px 12px}
+  main.pg-deal .dh .rt{margin-left:0;width:100%}
+  main.pg-deal .dh .rt .btn{flex:1;justify-content:center}
+  main.pg-deal th,main.pg-deal td{padding:8px 12px}
+  main.pg-deal .bd,main.pg-deal .tl{padding:12px}
+  main.pg-deal .rk li,main.pg-deal .tm li{padding:10px 12px}
+  main.pg-deal .hide-s{display:none}
+}
+</style>
+<main class="wrap pg-deal" id="main"></main>
+<script>
+(function(){
+var AV={PR:'#334155',MK:'#0F5D4C',JD:'#64748B',DK:'#7A5F35',MC:'#475569'};
+var D={
+heron:{name:'Project Heron',co:'Corvid Health',desc:'Revenue-cycle management SaaS for independent clinics',stage:'LOI',pill:'p-em-o',deal:'Buyout · EV $220M · 9.1x ARR',lead:['MK','Marcus Kim','Principal'],
+ kpi:[['ARR','$24.1M'],['NRR','109%'],['YoY growth','27%'],['Gross margin','72%'],['EBITDA margin','14%'],['Clinics','1,860']],
+ thesis:[['Clinic RCM is moving off outsourced billing; Corvid wins 64% of competitive evaluations against R1 and Waystar in the sub-50-provider segment.',[['CIM_Corvid.pdf',22]]],
+  ['Net revenue retention of 109% with logo churn of 6.8% annually, driven by claim-volume pricing that rises with clinic growth.',[['Cohort_Analysis.xlsx',3],['CIM_Corvid.pdf',31]]],
+  ['A clearing-house rebuild in FY24 lifted gross margin from 66% to 72%; management guides to 75% by FY26.',[['Corvid_QoE_draft.pdf',18]]],
+  ['Buy-and-build case: 140 regional billing shops under $5M revenue are tuck-in candidates at 1.5–2.5x revenue.',[['Mgmt_Presentation_Corvid.pptx',12]],true]],
+ risks:[['Payer-mix concentration','Medicare Advantage claims are 38% of volume; CMS rate changes flow through to take-rate.',0],
+  ['QoE still in draft','Kroll has not signed off on $1.9M of capitalised software in adjusted EBITDA.',1],
+  ['Founder rollover terms','Founders asked for 30% rollover; LOI model assumes 20%.',1],
+  ['Add-on pipeline unverified','No source yet for the 140 tuck-in count beyond the management deck.',1]],
+ docs:[['CIM_Corvid.pdf','Harris Williams',72,1],['Corvid_QoE_draft.pdf','Kroll · draft',64,1],['Cohort_Analysis.xlsx','Company',6,1],['Mgmt_Presentation_Corvid.pptx','Company',38,1],['Payer_Contracts/ (9 files)','Company',211,0]],
+ team:[['MK','Marcus Kim','Principal · deal lead'],['PR','Priya Raman','VP · model and LOI memo'],['DK','Daniel K.','Associate · comps'],['JD','Jane Doyle','Partner · sponsor']],
+ tl:[['Oct 21','Teaser from Harris Williams',1],['Nov 4','Mgmt meeting in Nashville',1],['Nov 19','IOI submitted at $205–230M',1],['Dec 9','Kroll QoE draft received',1],['Dec 22','LOI due to banker',2],['Jan 29','Target signing',0]],
+ act:['Open LOI memo v2','memos.html']},
+osprey:{name:'Project Osprey',co:'Tessellate Data',desc:'Data-observability platform for analytics engineering teams',stage:'IC',pill:'p-ok',deal:'Series B extension · $18M of a $25M round',lead:['JD','Jane Doyle','Partner'],
+ kpi:[['ARR','$11.2M'],['NRR','131%'],['YoY growth','88%'],['Gross margin','79%'],['Burn multiple','1.3x'],['Customers','412']],
+ thesis:[['Observability spend follows warehouse spend; 71% of new logos come from Snowflake and Databricks marketplace listings.',[['Tessellate_Board_Deck_Q3.pdf',9]]],
+  ['131% NRR from usage-based expansion; the top 50 customers grew seat and table counts 2.1x in twelve months.',[['ARR_Bridge_FY25.xlsx',2],['Tessellate_Board_Deck_Q3.pdf',14]]],
+  ['Efficient growth: burn multiple of 1.3x and 22 months of runway post-close at plan.',[['Financial_Model_Osprey.xlsx',5]]],
+  ['Existing Fund III position gives pro-rata access and a board observer seat; blended entry cost falls to 14x forward ARR.',[['Term_Sheet_Ext.pdf',1]]]],
+ risks:[['IC condition 1: security review','Complete SOC 2 Type II bridge letter review before funding.',1],
+  ['IC condition 2: pricing pilot','Confirm usage-pricing pilot results across 3 enterprise accounts by Jan 8.',1],
+  ['Platform risk','Snowflake ships native data-quality checks; overlap assessed as partial.',0]],
+ docs:[['Tessellate_Board_Deck_Q3.pdf','Company',44,1],['ARR_Bridge_FY25.xlsx','Company',4,1],['Financial_Model_Osprey.xlsx','Halden',12,1],['Term_Sheet_Ext.pdf','Lead investor',7,1],['Customer_Calls/ (11 notes)','Halden',36,1]],
+ team:[['JD','Jane Doyle','Partner · deal lead'],['PR','Priya Raman','VP · IC memo v4'],['MC','M. Chen','Operating Partner · reviewer']],
+ tl:[['Oct 2','Extension offered by Tessellate',1],['Oct 28','Customer reference calls complete',1],['Nov 30','IC memo v4 submitted',1],['Dec 10','IC approved with 2 conditions',1],['Jan 8','Conditions due',2],['Jan 15','Target funding',0]],
+ act:['View approved memo v4','memos.html']},
+lark:{name:'Project Lark',co:'Fieldnote',desc:'Field-operations software for mid-market general contractors',stage:'Screen',pill:'p-gray',deal:'Series A · $8–12M · round not yet priced',lead:['DK','Daniel K.','Associate'],
+ kpi:[['ARR','$3.9M'],['NRR','Pending',1],['YoY growth','140%'],['Gross margin','68%'],['Contractors','230'],['Raise','$8–12M']],
+ thesis:[['Daily logs, punch lists and T&amp;M tickets still run on paper at most US contractors with $50–500M revenue.',[['Fieldnote_Deck.pdf',4]]],
+  ['ARR grew from $1.6M to $3.9M in 12 months, 80% from inbound and partner referrals.',[['Fieldnote_Deck.pdf',17]]],
+  ['Retention claim of "near-zero churn" has no cohort data behind it yet.',[],true],
+  ['Procore integration listing could open a 16,000-contractor distribution channel.',[['Fieldnote_Deck.pdf',21]],true]],
+ risks:[['Cohort data missing','Requested Dec 14; needed before NRR or churn can be cited.',1],
+  ['Single-channel dependency','Procore partnership terms not yet shared.',1],
+  ['Seasonality','Winter usage dips 30%+ in northern markets per founder call.',0]],
+ docs:[['Fieldnote_Deck.pdf','Company',26,1],['Founder_Call_Notes.docx','Halden',5,1],['Cohort_Data.xlsx','Requested',0,0]],
+ team:[['DK','Daniel K.','Associate · deal lead'],['PR','Priya Raman','VP · reviewer']],
+ tl:[['Nov 30','Inbound via Procore partner team',1],['Dec 8','Founder call',1],['Dec 14','Cohort data requested',1],['Dec 18','Screening memo v1 due',2],['Jan','Partner read if screen passes',0]],
+ act:['Start screening memo',null]}
+};
+var m=document.getElementById('main'),k=(new URLSearchParams(location.search).get('d')||'heron').toLowerCase(),d=D[k];
+var cr=document.querySelector('nav.crumb ol li:last-child');
+function av(i){return '<span class="av" style="background:'+AV[i]+'" aria-hidden="true">'+i+'</span>'}
+function src(f,p){return 'source.html?doc='+encodeURIComponent(f)+'&amp;p='+p}
+if(!d){document.title='Deal not found · Ledgerline';if(cr)cr.innerHTML='<span aria-current="page">Not found</span>';
+ m.innerHTML='<div class="nf"><h1>No deal called “'+k.replace(/[^a-z0-9-]/g,'').slice(0,24)+'”</h1><p>This demo includes Kestrel, Heron, Osprey and Lark. The other pipeline deals are archive rows.</p><a class="btn primary" href="deals.html">Back to the pipeline</a></div>';return}
+document.title=d.name+' · Ledgerline';if(cr)cr.innerHTML='<span aria-current="page">'+d.name+'</span>';
+var sl=document.querySelector('a.deal[href="deal.html?d='+k+'"]');if(sl)sl.setAttribute('aria-current','page');
+var n=0,refs=[];
+var th=d.thesis.map(function(t){var c=t[1].map(function(s){refs.push(s);n++;return '<a class="c" href="'+src(s[0],s[1])+'" title="'+s[0]+' p.'+s[1]+'">'+n+'</a>'}).join('');
+ return '<li'+(t[2]?' class="u"':'')+'>'+t[0]+c+(t[2]?'<span class="uv">'+(t[1].length?'Partly verified':'Unverified')+'</span>':'')+'</li>'}).join('');
+var ix=d.docs.filter(function(x){return x[3]}).length,pg=d.docs.reduce(function(a,x){return a+(x[3]?x[2]:0)},0);
+var act=d.act[1]?'<a class="btn primary" href="'+d.act[1]+'">'+d.act[0]+'</a>':'<button class="btn primary" type="button" id="startmemo">'+d.act[0]+'</button>';
+m.innerHTML=
+'<div class="dh"><div><p class="eb">'+d.deal+'</p><h1>'+d.name+' <span class="pill '+d.pill+'">'+d.stage+'</span></h1><p class="sub">'+d.co+' · '+d.desc+'</p></div>'+
+'<div class="rt"><div class="lead">'+av(d.lead[0])+'<div><b>'+d.lead[1]+'</b><span class="x">'+d.lead[2]+' · lead</span></div></div>'+act+'</div></div>'+
+'<p class="demo-note" id="memonote" hidden>Demo only: in the product this drafts a cited screening memo from the 2 indexed documents. Nothing was generated here.</p>'+
+'<dl class="kpi" aria-label="Key metrics">'+d.kpi.map(function(x){return '<div><dt>'+x[0]+'</dt><dd'+(x[2]?' class="w"':'')+'>'+x[1]+'</dd></div>'}).join('')+'</dl>'+
+'<div class="g"><div class="col">'+
+'<section class="card" aria-labelledby="h-th"><div class="ch"><h2 id="h-th">Investment thesis</h2><span class="pill p-gray" style="margin-left:auto">'+refs.length+' citations</span></div><div class="bd"><ul class="th">'+th+'</ul></div></section>'+
+'<section class="card" aria-labelledby="h-dr"><div class="ch"><h2 id="h-dr">Data room</h2><span style="margin-left:auto;font-size:11px;color:var(--mute)">'+pg+' pp indexed · '+ix+' of '+d.docs.length+' docs</span></div><table><thead><tr><th scope="col">Document</th><th scope="col" class="r">Pages</th><th scope="col">Status</th></tr></thead><tbody>'+
+ d.docs.map(function(x){var nm=x[3]&&x[0].indexOf('/')<0?'<a href="'+src(x[0],1)+'">'+x[0]+'</a>':'<b style="font-weight:600">'+x[0]+'</b>';
+ return '<tr><td>'+nm+'<span class="m">'+x[1]+'</span></td><td class="r">'+(x[2]||'–')+'</td><td>'+(x[3]?'<span class="pill p-ok"><span class="d"></span>Indexed</span>':'<span class="pill p-warn"><span class="d"></span>'+(x[2]?'Queued':'Missing')+'</span>')+'</td></tr>'}).join('')+'</tbody></table></section>'+
+'</div><div class="col">'+
+'<section class="card" aria-labelledby="h-rk"><div class="ch"><h2 id="h-rk">Open gaps and risks</h2><span class="pill p-warn" style="margin-left:auto">'+d.risks.filter(function(r){return r[2]}).length+' open</span></div><ul class="rk">'+
+ d.risks.map(function(r){return '<li'+(r[2]?' class="u"':'')+'><b>'+r[0]+'</b>'+(r[2]?'<span class="pill p-warn">Open</span>':'<span class="pill p-gray">Noted</span>')+'<p>'+r[1]+'</p></li>'}).join('')+'</ul></section>'+
+'<section class="card" aria-labelledby="h-tm"><div class="ch"><h2 id="h-tm">Deal team</h2></div><ul class="tm">'+d.team.map(function(t){return '<li>'+av(t[0])+'<b>'+t[1]+'</b><span class="n">'+t[2]+'</span></li>'}).join('')+'</ul></section>'+
+'<section class="card" aria-labelledby="h-tl"><div class="ch"><h2 id="h-tl">Timeline</h2></div><ol class="tl">'+
+ d.tl.map(function(t){return '<li class="'+(t[2]==1?'done':t[2]==2?'nxt':'')+'"><time>'+t[0]+'</time><i aria-hidden="true"></i><span>'+t[1]+(t[2]==2?' · next':'')+'</span></li>'}).join('')+'</ol></section>'+
+'</div></div>';
+var b=document.getElementById('startmemo');if(b)b.addEventListener('click',function(){document.getElementById('memonote').hidden=false;b.textContent='Queued (demo)';b.disabled=true});
+})();
+</script>

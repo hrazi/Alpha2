@@ -1,0 +1,170 @@
+<!-- title: Security brief · Ledgerline -->
+<!-- label: Security brief -->
+<!-- hint: Jump between sections with the contents list, then try the Download PDF button or open the sample audit log. -->
+<style>
+main.pg-sec{padding-bottom:220px}
+main.pg-sec .ph{padding:56px 0 48px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:end;border-bottom:1px solid var(--line)}
+main.pg-sec .ph .lede{max-width:640px}
+main.pg-sec .ph .acts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+main.pg-sec .ph .acts .btn{min-height:44px}
+main.pg-sec .dlnote{font-size:12px;color:var(--mute);max-width:280px;text-align:right;line-height:1.5}
+main.pg-sec .dlnote[hidden]{display:none}
+main.pg-sec .meta{display:flex;gap:24px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:16px;font-variant-numeric:tabular-nums}
+main.pg-sec .meta b{color:var(--ink);font-weight:600}
+main.pg-sec .layout{display:grid;grid-template-columns:224px minmax(0,1fr);column-gap:80px;padding-top:48px}
+main.pg-sec .toc{position:sticky;top:24px;align-self:start}
+main.pg-sec .toc h2{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+main.pg-sec .toc ol{list-style:none;margin-top:12px;border-left:1px solid var(--line)}
+main.pg-sec .toc a{display:flex;align-items:center;min-height:40px;padding:0 0 0 16px;margin-left:-1px;border-left:1px solid transparent;font-size:14px;font-weight:500;color:var(--body);text-decoration:none}
+main.pg-sec .toc a:hover{color:var(--ink)}
+main.pg-sec .toc a[aria-current="true"]{color:var(--em);border-left-color:var(--em)}
+main.pg-sec .toc ol ol{margin:0 0 4px;border-left:0}
+main.pg-sec .toc ol ol a{min-height:32px;font-size:13px;font-weight:400;padding-left:28px;color:var(--mute)}
+main.pg-sec .doc > section{scroll-margin-top:24px}
+main.pg-sec .doc > section + section{margin-top:80px;padding-top:80px;border-top:1px solid var(--line)}
+main.pg-sec .doc .sub{font-size:16px;line-height:1.6;color:var(--body);max-width:640px;margin-top:16px}
+main.pg-sec .items{margin-top:40px;border-top:1px solid var(--ink)}
+main.pg-sec .item{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:24px 0;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+main.pg-sec .item h3{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.005em;line-height:1.45}
+main.pg-sec .item .k{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+main.pg-sec .item p{font-size:14px;line-height:1.65;color:var(--body);max-width:640px}
+main.pg-sec .item p + p{margin-top:8px}
+main.pg-sec .item a{color:var(--em);font-weight:600}
+main.pg-sec .item code{font:500 12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:var(--paper2);border:1px solid var(--line2);border-radius:4px;padding:1px 6px}
+main.pg-sec .tagi{display:inline-block;margin-left:8px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink);background:var(--amber-t);border:1px solid var(--amber-b);border-radius:4px;padding:1px 6px;vertical-align:2px}
+main.pg-sec .tw{margin-top:40px;overflow-x:auto;border-top:1px solid var(--ink)}
+main.pg-sec table{width:100%;border-collapse:collapse;min-width:640px;font-size:14px;font-variant-numeric:tabular-nums}
+main.pg-sec th,main.pg-sec td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.5}
+main.pg-sec thead th{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:16px;white-space:nowrap}
+main.pg-sec tbody th{font-weight:600;color:var(--ink)}
+main.pg-sec td{color:var(--body)}
+main.pg-sec td.r,main.pg-sec th.r{text-align:right;padding-right:0}
+main.pg-sec td small{display:block;font-size:12px;color:var(--mute)}
+main.pg-sec .tnote{font-size:12px;color:var(--mute);margin-top:16px;line-height:1.6;max-width:720px}
+@media (max-width:1279px){
+  main.pg-sec .layout{grid-template-columns:200px minmax(0,1fr);column-gap:48px}
+  main.pg-sec .item{grid-template-columns:168px minmax(0,1fr);gap:24px}
+}
+@media (max-width:900px){
+  main.pg-sec .ph{grid-template-columns:minmax(0,1fr);row-gap:24px}
+  main.pg-sec .ph .acts{align-items:flex-start}
+  main.pg-sec .dlnote{text-align:left}
+  main.pg-sec .layout{grid-template-columns:minmax(0,1fr);padding-top:32px}
+  main.pg-sec .toc{position:static;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:48px}
+  main.pg-sec .toc ol ol{display:none}
+  main.pg-sec .item{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media (max-width:640px){
+  main.pg-sec .ph{padding:32px 0}
+  main.pg-sec .ph .acts,main.pg-sec .ph .acts .btn{width:100%}
+  main.pg-sec .doc > section + section{margin-top:56px;padding-top:56px}
+}
+</style>
+<main id="main" class="pg-sec" tabindex="-1">
+  <header class="ph">
+    <div>
+      <p class="eyebrow">Security brief</p>
+      <h1>Your deal data stays your deal data.</h1>
+      <p class="lede">Written for the CISO and the general counsel. This brief covers how Ledgerline isolates data rooms, who processes your data, and how long we keep it.</p>
+      <p class="meta"><span>Version <b>2026.4</b></span><span>Updated <b>Dec 1, 2026</b></span><span>Owner <b>Security &amp; Compliance</b></span></p>
+    </div>
+    <div class="acts">
+      <button class="btn secondary" type="button" id="sec-dl" aria-controls="sec-dlnote">Download PDF (demo)</button>
+      <p class="dlnote" id="sec-dlnote" role="status" hidden>Demo only: no PDF is generated. In the product this exports a watermarked copy logged to your audit trail.</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-labelledby="toc-h">
+      <h2 id="toc-h">Contents</h2>
+      <ol>
+        <li><a href="#brief">1. Security brief</a>
+          <ol>
+            <li><a href="#s-soc2">SOC 2 Type II</a></li>
+            <li><a href="#s-iso">Per-deal isolation</a></li>
+            <li><a href="#s-train">No training</a></li>
+            <li><a href="#s-enc">Encryption</a></li>
+            <li><a href="#s-id">SSO and SCIM</a></li>
+            <li><a href="#s-wm">Watermarked exports</a></li>
+            <li><a href="#s-audit">Audit log</a></li>
+            <li><a href="#s-region">Region pinning</a></li>
+          </ol>
+        </li>
+        <li><a href="#subprocessors">2. Subprocessors</a></li>
+        <li><a href="#retention">3. Data retention</a></li>
+      </ol>
+    </nav>
+
+    <div class="doc">
+      <section id="brief" aria-labelledby="brief-h">
+        <p class="eyebrow">1 · Controls</p>
+        <h2 class="st" id="brief-h">Security brief</h2>
+        <p class="sub">Eight controls, each stated the way a diligence questionnaire would ask about them.</p>
+        <div class="items">
+          <div class="item" id="s-soc2"><h3><span class="k">Assurance</span>SOC 2 Type II<span class="tagi">Illustrative</span></h3><div><p>Annual SOC 2 Type II examination covering security, availability and confidentiality, plus an annual third-party penetration test. The report and pen-test summary are shared under NDA.</p><p>Ledgerline is fictional, so no real report exists; this describes what the product would hold.</p></div></div>
+          <div class="item" id="s-iso"><h3><span class="k">Isolation</span>Per-deal data rooms</h3><div><p>Each deal gets its own encryption key, its own vector index and its own access list. Retrieval for Project Kestrel cannot return a page from Project Heron, even for a user with access to both.</p><p>Access is scoped per deal: a banker contact or co-investor can be invited to one deal without seeing the rest of the pipeline.</p></div></div>
+          <div class="item" id="s-train"><h3><span class="k">Model use</span>No training on customer data</h3><div><p>Customer documents, prompts and memos are never used to train or fine-tune any model, ours or a provider's. Inference runs on zero-retention endpoints with abuse-monitoring logging disabled by agreement.</p></div></div>
+          <div class="item" id="s-enc"><h3><span class="k">Encryption</span>AES-256 at rest, TLS 1.3 in transit</h3><div><p>All stored data, including indexes and backups, is encrypted with AES-256. Traffic uses TLS 1.3 only. Platform customers can bring their own key through a customer-managed KMS and revoke it at any time.</p></div></div>
+          <div class="item" id="s-id"><h3><span class="k">Identity</span>SSO/SAML and SCIM</h3><div><p>SAML 2.0 single sign-on with Okta, Microsoft Entra ID and other standard IdPs. SCIM 2.0 provisioning creates and removes users automatically, so a departing associate loses access when your directory says so.</p></div></div>
+          <div class="item" id="s-wm"><h3><span class="k">Exports</span>Watermarked exports</h3><div><p>Every PDF and Word export carries a visible watermark with the user, firm and timestamp, plus an invisible identifier that maps back to the audit event, for example <code>EXP-2291-0942</code>.</p></div></div>
+          <div class="item" id="s-audit"><h3><span class="k">Audit</span>Immutable audit log</h3><div><p>Every view, edit, citation check, approval and export is written to an append-only, hash-chained log. Logs export to CSV or stream to your SIEM.</p><p><a href="audit.html">See a sample audit log <span aria-hidden="true">→</span></a></p></div></div>
+          <div class="item" id="s-region"><h3><span class="k">Residency</span>Region pinning (US/EU)</h3><div><p>Choose US (East US 2) or EU (West Europe) per workspace. Storage, indexing and model inference all stay in the pinned region; no data is replicated across regions for backup.</p></div></div>
+        </div>
+      </section>
+
+      <section id="subprocessors" aria-labelledby="sp-h">
+        <p class="eyebrow">2 · Third parties</p>
+        <h2 class="st" id="sp-h">Subprocessors</h2>
+        <p class="sub">The vendors that process customer data on our behalf. We give 30 days' notice before adding one.</p>
+        <div class="tw" tabindex="0" role="region" aria-labelledby="sp-h">
+          <table>
+            <thead><tr><th scope="col">Vendor</th><th scope="col">Purpose</th><th scope="col">Region</th><th scope="col">Data</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Microsoft Azure</th><td>Hosting, storage, key management</td><td>US or EU (pinned)</td><td>All customer data, encrypted</td></tr>
+              <tr><th scope="row">Anthropic or OpenAI via Azure</th><td>Model inference, zero retention</td><td>US or EU (pinned)</td><td>Document excerpts and prompts in transit only</td></tr>
+              <tr><th scope="row">Datadog</th><td>Infrastructure monitoring</td><td>US or EU</td><td>Service metrics and redacted logs; no document content</td></tr>
+              <tr><th scope="row">Postmark</th><td>Transactional email</td><td>US</td><td>User name and email address</td></tr>
+              <tr><th scope="row">Stripe</th><td>Billing</td><td>US</td><td>Billing contact and invoice details</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tnote"><span class="tagi" style="margin-left:0">Illustrative</span> This list is fictional and exists for the demo only.</p>
+      </section>
+
+      <section id="retention" aria-labelledby="rt-h">
+        <p class="eyebrow">3 · Lifecycle</p>
+        <h2 class="st" id="rt-h">Data retention</h2>
+        <p class="sub">Defaults below are configurable per deal on Fund and Platform. Deletion SLAs run from a verified request by a workspace admin.</p>
+        <div class="tw" tabindex="0" role="region" aria-labelledby="rt-h">
+          <table>
+            <thead><tr><th scope="col">Data type</th><th scope="col">Default retention</th><th scope="col" class="r">Deletion SLA</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Data-room documents</th><td>Life of the deal, then 90 days after archive<small>Originals and extracted text</small></td><td class="r">30 days</td></tr>
+              <tr><th scope="row">Search indexes and embeddings</th><td>Deleted with the source document</td><td class="r">7 days</td></tr>
+              <tr><th scope="row">Memos and version history</th><td>Life of the workspace<small>Fund policy may require longer</small></td><td class="r">30 days</td></tr>
+              <tr><th scope="row">Model prompts and outputs</th><td>Not retained by the model provider</td><td class="r">0 days</td></tr>
+              <tr><th scope="row">Audit log</th><td>7 years, append-only</td><td class="r">On contract end</td></tr>
+              <tr><th scope="row">Backups</th><td>35 days, rolling</td><td class="r">35 days</td></tr>
+              <tr><th scope="row">Account and billing records</th><td>Contract term plus 7 years</td><td class="r">As required by law</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tnote">On contract termination, all customer data except the audit log and billing records is hard-deleted within 30 days, and we issue a written certificate of deletion. Figures are illustrative.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var b=document.getElementById('sec-dl'),n=document.getElementById('sec-dlnote');
+  b.addEventListener('click',function(){n.hidden=false;b.textContent='PDF not available in demo';});
+  var links=[].slice.call(document.querySelectorAll('main.pg-sec .toc > ol > li > a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+  function upd(){
+    var cur=0;
+    secs.forEach(function(s,i){if(s.getBoundingClientRect().top<160)cur=i;});
+    links.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+  }
+  addEventListener('scroll',upd,{passive:true});upd();
+})();
+</script>

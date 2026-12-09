@@ -1,0 +1,141 @@
+<!-- title: Memos · Ledgerline -->
+<!-- nav: memos -->
+<!-- crumb: <li><a href="home.html">Fund IV</a></li><li><span aria-current="page">Memos</span></li> -->
+<!-- actions: <a class="btn ghost" href="memo-history.html">Kestrel history</a><a class="btn primary" href="memo.html">Open Kestrel v7</a> -->
+<!-- label: Memos -->
+<!-- hint: Every memo shows how many of its claims carry a source. Open Kestrel v7 to see the editor, or its history to see the v6 to v7 diff. -->
+<style>
+main.pg-memos{padding-bottom:240px}
+main.pg-memos .hd{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+main.pg-memos .hd h1{font-size:20px;font-weight:650;letter-spacing:-.015em;line-height:28px}
+main.pg-memos .hd p{color:var(--mute);max-width:640px}
+main.pg-memos .eb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-ink)}
+main.pg-memos .lay{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:16px;align-items:start}
+main.pg-memos table{width:100%;border-collapse:collapse;min-width:880px}
+main.pg-memos th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+main.pg-memos td{padding:12px;border-bottom:1px solid var(--line2);vertical-align:top}
+main.pg-memos tr:last-child td{border-bottom:0}
+main.pg-memos .r{text-align:right}
+main.pg-memos .dn{font-weight:600;color:var(--ink)}
+main.pg-memos .dn:hover{color:var(--em);text-decoration:underline}
+main.pg-memos .co{display:block;color:var(--mute);font-size:12px}
+main.pg-memos .ver{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--em)}
+main.pg-memos .ver:hover{text-decoration:underline}
+main.pg-memos .sub{display:block;font-size:12px;color:var(--mute)}
+main.pg-memos .sub a{color:var(--em);display:inline-flex;align-items:center;min-height:32px}
+main.pg-memos .cov{min-width:150px}
+main.pg-memos .cov .n{font-size:12px;color:var(--ink2)}
+main.pg-memos .cov .n b{color:var(--ink)}
+main.pg-memos .cov .n em{font-style:normal;color:var(--amber);font-weight:600}
+main.pg-memos .bar{display:flex;height:6px;border-radius:3px;background:var(--line2);overflow:hidden;margin-top:6px}
+main.pg-memos .bar i{display:block;background:var(--em)}
+main.pg-memos .bar s{display:block;background:var(--amber-b);text-decoration:none}
+main.pg-memos .ppl{display:flex;align-items:center;gap:8px;white-space:nowrap}
+main.pg-memos tr.osp td{border-bottom:0;padding-bottom:4px}
+main.pg-memos tr.cr td{padding-top:0}
+main.pg-memos .cond{margin-top:0;padding:8px 10px;border:1px solid var(--line);border-left:2px solid var(--brass);border-radius:6px;background:var(--surface2);font-size:12px;max-width:560px}
+main.pg-memos .cond b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--brass-ink);margin-bottom:2px}
+main.pg-memos .cond ol{padding-left:16px;display:flex;flex-wrap:wrap;gap:0 28px}
+main.pg-memos .cond li{margin-top:2px}
+main.pg-memos .side2{display:flex;flex-direction:column;gap:16px}
+main.pg-memos .card h2{font-size:13px;font-weight:650;padding:12px 16px;border-bottom:1px solid var(--line)}
+main.pg-memos .tpl{list-style:none}
+main.pg-memos .tpl li{padding:12px 16px;border-bottom:1px solid var(--line2)}
+main.pg-memos .tpl li:last-child{border-bottom:0}
+main.pg-memos .tpl b{display:block;font-weight:600}
+main.pg-memos .tpl span{color:var(--mute);font-size:12px}
+main.pg-memos .tpl .meta{display:block;font-size:11px;color:var(--faint-t);margin-top:2px}
+main.pg-memos .pnote{padding:12px 16px;font-size:12px;color:var(--mute)}
+main.pg-memos .sum{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+main.pg-memos .sum div{padding:10px 16px}
+main.pg-memos .sum div+div{border-left:1px solid var(--line)}
+main.pg-memos .sum dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+main.pg-memos .sum dd{font-size:17px;font-weight:600}
+@media (max-width:1100px){main.pg-memos .lay{grid-template-columns:1fr}}
+</style>
+<main class="wrap pg-memos" id="main">
+  <header class="hd">
+    <div>
+      <p class="eb">Halden Capital · Fund IV Growth Equity</p>
+      <h1>Memos</h1>
+      <p>Four memos in flight. Coverage counts claims with a resolved citation to a data-room page or model cell; amber marks claims still unverified.</p>
+    </div>
+  </header>
+
+  <div class="lay">
+    <section class="card" aria-labelledby="memo-tbl-h">
+      <h2 id="memo-tbl-h" class="sr-only">All memos</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr>
+            <th scope="col">Deal</th><th scope="col">Version</th><th scope="col">Status</th>
+            <th scope="col">Claims · cited · flagged</th><th scope="col">Owner</th><th scope="col">Reviewer</th><th scope="col" class="r">Updated</th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td><a class="dn" href="workspace.html">Project Kestrel</a><span class="co">Northwind Robotics · IC memo</span></td>
+              <td><a class="ver" href="memo.html">v7</a><span class="sub"><a href="memo-history.html">History · 7 versions</a></span></td>
+              <td><span class="pill p-gray"><span class="d"></span>Draft · in review</span></td>
+              <td class="cov"><span class="n num"><b>142</b> · 139 cited · <em>3 flagged</em></span>
+                <div class="bar" role="img" aria-label="139 of 142 claims cited, 3 flagged"><i style="width:97.9%"></i><s style="width:2.1%"></s></div></td>
+              <td><span class="ppl"><span class="av" style="background:#0F5D4C" aria-hidden="true">PR</span>Priya Raman</span></td>
+              <td><span class="ppl"><span class="av" style="background:#7A5F35" aria-hidden="true">MC</span>M. Chen</span></td>
+              <td class="r num">Today 09:38</td>
+            </tr>
+            <tr class="osp">
+              <td><a class="dn" href="deal.html?d=osprey">Project Osprey</a><span class="co">Tessellate Data · IC memo</span></td>
+              <td><span class="ver" style="color:var(--ink)">v4</span><span class="sub">Locked Dec 10</span></td>
+              <td><span class="pill p-ok"><span class="d"></span>Approved</span></td>
+              <td class="cov"><span class="n num"><b>96</b> · 96 cited · 0 flagged</span>
+                <div class="bar" role="img" aria-label="96 of 96 claims cited"><i style="width:100%"></i></div></td>
+              <td><span class="ppl"><span class="av" style="background:#334155" aria-hidden="true">JD</span>Jane Doyle</span></td>
+              <td><span class="ppl"><span class="av" style="background:#7A5F35" aria-hidden="true">MC</span>M. Chen</span></td>
+              <td class="r num">Dec 10 16:05</td>
+            </tr>
+            <tr class="cr"><td colspan="7"><div class="cond"><b>Approved with conditions · IC Dec 10</b><ol><li>Confirm SOC 2 Type II by close</li><li>Cap ratchet at 1.25x</li><li>Board observer seat for Halden</li></ol></div></td></tr>
+            <tr>
+              <td><a class="dn" href="deal.html?d=heron">Project Heron</a><span class="co">Corvid Health · LOI memo</span></td>
+              <td><span class="ver" style="color:var(--ink)">v2</span><span class="sub">LOI due Dec 22</span></td>
+              <td><span class="pill p-gray"><span class="d"></span>Draft</span></td>
+              <td class="cov"><span class="n num"><b>58</b> · 51 cited · <em>7 flagged</em></span>
+                <div class="bar" role="img" aria-label="51 of 58 claims cited, 7 flagged"><i style="width:87.9%"></i><s style="width:12.1%"></s></div></td>
+              <td><span class="ppl"><span class="av" style="background:#334155" aria-hidden="true">MK</span>Marcus Kim</span></td>
+              <td><span class="ppl"><span class="av" style="background:#334155" aria-hidden="true">JD</span>Jane Doyle</span></td>
+              <td class="r num">Dec 11 18:20</td>
+            </tr>
+            <tr>
+              <td><a class="dn" href="deal.html?d=lark">Project Lark</a><span class="co">Fieldnote · Screening memo</span></td>
+              <td><span class="ver" style="color:var(--ink)">v1</span><span class="sub">Outline only</span></td>
+              <td><span class="pill p-em-o"><span class="d"></span>Outline</span></td>
+              <td class="cov"><span class="n num" style="color:var(--mute)">0 claims drafted · 6 sections</span>
+                <div class="bar" role="img" aria-label="No claims drafted yet"></div></td>
+              <td><span class="ppl"><span class="av" style="background:#334155" aria-hidden="true">DK</span>Daniel K.</span></td>
+              <td><span class="ppl" style="color:var(--mute)">Unassigned</span></td>
+              <td class="r num">Dec 12 11:02</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <dl class="sum">
+        <div><dt>Claims across memos</dt><dd class="num">296</dd></div>
+        <div><dt>Cited</dt><dd class="num">286 <span style="font-size:12px;color:var(--mute);font-weight:500">· 10 flagged</span></dd></div>
+      </dl>
+    </section>
+
+    <aside class="side2">
+      <section class="card" aria-labelledby="tpl-h">
+        <h2 id="tpl-h">Templates</h2>
+        <ul class="tpl">
+          <li><b>IC memo</b><span>Thesis, market, financials, risks, terms, recommendation.</span><span class="meta">11 sections · used by Kestrel, Osprey</span></li>
+          <li><b>LOI memo</b><span>Valuation bridge, structure, exclusivity, key diligence asks.</span><span class="meta">7 sections · used by Heron</span></li>
+          <li><b>Screening memo</b><span>Two pages: why now, fit with Fund IV, kill criteria.</span><span class="meta">6 sections · used by Lark</span></li>
+          <li><b>Halden house style</b><span>Figures in $M to one decimal, fiscal years as FY24, every number cited.</span><span class="meta">Applied to all memos · rev. Oct 2026</span></li>
+        </ul>
+      </section>
+      <section class="card" aria-labelledby="pol-h">
+        <h2 id="pol-h">Review policy</h2>
+        <p class="pnote">A memo can go to IC only when every claim is cited or explicitly waived by the reviewer. Kestrel v7 has 3 flagged claims to resolve before Thu Dec 17.</p>
+      </section>
+    </aside>
+  </div>
+</main>

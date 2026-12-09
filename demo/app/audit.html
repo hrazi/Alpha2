@@ -1,0 +1,108 @@
+<!-- title: Audit trail · Ledgerline -->
+<!-- nav: audit -->
+<!-- crumb: <li><a href="home.html">Fund IV</a></li><li><span aria-current="page">Audit trail</span></li> -->
+<!-- actions: <a class="btn ghost" href="memo.html">Open Kestrel memo</a> -->
+<!-- label: Audit trail -->
+<!-- hint: Filter by AI or people, export the visible rows as CSV, or verify the hash chain. -->
+<style>
+main.pg-audit .btn.ghost{display:inline-flex}
+main.pg-audit{padding-bottom:240px}
+main.pg-audit h1{font-size:20px;font-weight:650;letter-spacing:-.015em;line-height:28px}
+main.pg-audit .eb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-ink)}
+main.pg-audit .lede{color:var(--ink2);max-width:700px}
+main.pg-audit .lede b{font-weight:600}
+main.pg-audit .bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+main.pg-audit .chip{height:40px;padding:0 12px}
+main.pg-audit .chip[aria-pressed=true]{background:var(--em-t);border-color:var(--em-o);color:var(--em)}
+main.pg-audit select{height:40px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:0 10px;font:inherit;font-size:12.5px}
+main.pg-audit .lb{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+main.pg-audit .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+main.pg-audit .sp .btn{height:40px}
+main.pg-audit .ver{display:none;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--em-o);background:var(--em-t);color:var(--em-ink);border-radius:8px;font-weight:500}
+main.pg-audit .ver.on{display:flex}
+main.pg-audit table{width:100%;border-collapse:collapse;min-width:900px}
+main.pg-audit th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+main.pg-audit td{padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
+main.pg-audit tr[hidden]{display:none}
+main.pg-audit .ts{white-space:nowrap;color:var(--ink2)}
+main.pg-audit .who{display:flex;gap:6px;align-items:center;white-space:nowrap}
+main.pg-audit .ai{width:24px;height:24px;border-radius:6px;background:var(--em-t);color:var(--em);display:grid;place-items:center;font-size:9.5px;font-weight:700;box-shadow:inset 0 0 0 1px var(--em-o)}
+main.pg-audit .ob a{color:var(--em);font-weight:500}
+main.pg-audit .ob a:hover{text-decoration:underline}
+main.pg-audit code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:var(--mute)}
+main.pg-audit .foot2{padding:10px 12px;color:var(--mute);font-size:12px;border-top:1px solid var(--line)}
+@media (max-width:820px){main.pg-audit .sp{margin-left:0}}
+</style>
+<main class="wrap pg-audit" id="main">
+  <header>
+    <p class="eb">Halden Capital · Fund IV Growth Equity</p>
+    <h1>Audit trail</h1>
+    <p class="lede"><b>Append-only.</b> Every AI answer, edit and export is hashed. Log #A-2291. Each entry includes the hash of the one before, so any change to history breaks the chain.</p>
+  </header>
+
+  <div class="bar" role="group" aria-label="Filter events">
+    <span class="lb">Actor</span>
+    <button type="button" class="chip" data-a="all" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-a="ai" aria-pressed="false">Ledgerline AI</button>
+    <button type="button" class="chip" data-a="person" aria-pressed="false">People</button>
+    <label class="lb" for="act-f">Action</label>
+    <select id="act-f">
+      <option value="all">All actions</option>
+      <option>answered question</option><option>cited source</option><option>edited claim</option><option>flagged claim</option>
+      <option>exported memo (watermarked)</option><option>viewed doc</option><option>invited external</option><option>changed access</option>
+    </select>
+    <div class="sp">
+      <button type="button" class="btn ghost" id="verify">Verify chain</button>
+      <button type="button" class="btn primary" id="csv">Export CSV</button>
+    </div>
+  </div>
+  <p class="ver" id="ver-out" role="status">Chain intact · 1,906 events · last verified 09:41</p>
+
+  <section class="card" aria-label="Events">
+    <div class="tablewrap">
+      <table id="log">
+        <thead><tr><th scope="col">Timestamp</th><th scope="col">Actor</th><th scope="col">Action</th><th scope="col">Object</th><th scope="col">Hash</th></tr></thead>
+        <tbody id="log-b"></tbody>
+      </table>
+    </div>
+    <p class="foot2" id="log-n">Showing 18 most recent of 1,906 events</p>
+  </section>
+</main>
+<script>
+(function(){
+var E=[
+['Dec 14 09:41','Ledgerline AI','answered question','Kestrel: "What is FY24 ARR and growth?"','workspace.html','a91f3c2e'],
+['Dec 14 09:41','Ledgerline AI','cited source','CIM.pdf p.14','source.html?doc=CIM.pdf&p=14','7e04b9d1'],
+['Dec 14 09:38','Priya Raman','edited claim','Kestrel IC memo v7 · NRR 118%','memo.html','c3d88a07'],
+['Dec 14 09:36','Ledgerline AI','flagged claim','Kestrel v7 · warranty reserve adequacy','memo.html','52be1f60'],
+['Dec 14 09:31','Priya Raman','viewed doc','QoE_Report.pdf p.9','source.html?doc=QoE_Report.pdf&p=9','0d6a7e93'],
+['Dec 14 09:24','M. Chen','edited claim','Kestrel v7 · Risks, comment on ratchet','memo.html','e8c14b2a'],
+['Dec 14 09:12','Ledgerline AI','cited source','Financial_Model_v7.xlsx Cohorts!F18','source.html?doc=Financial_Model_v7.xlsx&p=1','4fa2d5c8'],
+['Dec 14 09:05','Marcus Kim','viewed doc','CIM.pdf p.31','source.html?doc=CIM.pdf&p=31','9b37e0f1'],
+['Dec 14 08:58','Jane Doyle','changed access','Kestrel workspace · M. Chen to reviewer','workspace.html','1c5f8e44'],
+['Dec 13 18:47','Priya Raman','exported memo (watermarked)','Kestrel IC memo v6 PDF · wm PR-1213','memo-history.html','d27a90b5'],
+['Dec 13 17:20','Ledgerline AI','answered question','Kestrel: "Top 10 customer concentration?"','workspace.html','6e81c3fa'],
+['Dec 13 17:20','Ledgerline AI','flagged claim','Kestrel v6 · top-10 concentration, no source','memo.html','b4092dd7'],
+['Dec 13 15:02','Jane Doyle','invited external','Elise Varga (Lazard) · request list, read-only','gaps.html','83e5a61c'],
+['Dec 13 14:40','Daniel K.','viewed doc','Mgmt_Presentation.pptx slide 22','source.html?doc=Mgmt_Presentation.pptx&p=22','f0c7b218'],
+['Dec 13 11:16','Marcus Kim','edited claim','Heron LOI memo v2 · EV $220M','memos.html','3a6d04e9'],
+['Dec 12 16:33','Ledgerline AI','cited source','QoE_Report.pdf p.9','source.html?doc=QoE_Report.pdf&p=9','5d19ac70'],
+['Dec 10 16:05','Jane Doyle','exported memo (watermarked)','Osprey IC memo v4 PDF · wm JD-1210','memos.html','ab62f3d4'],
+['Dec 10 15:58','M. Chen','changed access','Osprey memo v4 · locked after IC approval','memos.html','27c8e5b1']];
+var C={'Priya Raman':'#0F5D4C','M. Chen':'#7A5F35'},I={'Priya Raman':'PR','Marcus Kim':'MK','Jane Doyle':'JD','Daniel K.':'DK','M. Chen':'MC'};
+var b=document.getElementById('log-b'),esc=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')};
+b.innerHTML=E.map(function(e){var ai=e[1]==='Ledgerline AI';
+return '<tr data-t="'+(ai?'ai':'person')+'" data-x="'+e[2]+'"><td class="ts num">'+e[0]+'</td><td><span class="who">'+(ai?'<span class="ai" aria-hidden="true">AI</span>':'<span class="av" style="background:'+(C[e[1]]||'#334155')+'" aria-hidden="true">'+I[e[1]]+'</span>')+esc(e[1])+'</span></td><td>'+e[2]+'</td><td class="ob"><a href="'+esc(e[4])+'">'+esc(e[3])+'</a></td><td><code>'+e[5]+'…</code></td></tr>'}).join('');
+var t='all',x='all',sel=document.getElementById('act-f');
+function apply(){var n=0;b.querySelectorAll('tr').forEach(function(r){var ok=(t==='all'||r.dataset.t===t)&&(x==='all'||r.dataset.x===x);r.hidden=!ok;if(ok)n++});
+document.getElementById('log-n').textContent='Showing '+n+' of 18 most recent events · 1,906 in log #A-2291'}
+document.querySelectorAll('main.pg-audit .chip[data-a]').forEach(function(c){c.addEventListener('click',function(){t=c.dataset.a;
+document.querySelectorAll('main.pg-audit .chip[data-a]').forEach(function(o){o.setAttribute('aria-pressed',String(o===c))});apply()})});
+sel.addEventListener('change',function(){x=sel.value;apply()});
+document.getElementById('verify').addEventListener('click',function(){document.getElementById('ver-out').classList.add('on')});
+document.getElementById('csv').addEventListener('click',function(){var q=function(s){return '"'+String(s).replace(/"/g,'""')+'"'};
+var rows=[['timestamp','actor','action','object','hash']];E.forEach(function(e){var ok=(t==='all'||(e[1]==='Ledgerline AI'?'ai':'person')===t)&&(x==='all'||e[2]===x);if(ok)rows.push([e[0]+' 2026',e[1],e[2],e[3],e[5]])});
+var blob=new Blob([rows.map(function(r){return r.map(q).join(',')}).join('\n')],{type:'text/csv'}),a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download='ledgerline-audit-A-2291.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)});
+})();
+</script>

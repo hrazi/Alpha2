@@ -1,0 +1,224 @@
+<!-- title: Pricing · Ledgerline -->
+<!-- label: Pricing -->
+<!-- hint: Compare the three plans, open the FAQ items, then request a demo or read the security brief. -->
+<style>
+main.pg-pricing{padding-bottom:220px}
+main.pg-pricing .ph{padding:56px 0 48px;display:grid;grid-template-columns:minmax(0,528fr) minmax(0,672fr);column-gap:80px;align-items:end}
+main.pg-pricing .ph .lede{max-width:560px}
+main.pg-pricing .ph .ctas{margin-top:0;justify-content:flex-end}
+main.pg-pricing .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+main.pg-pricing .plan{padding:32px 32px 32px 0;display:flex;flex-direction:column}
+main.pg-pricing .plan + .plan{padding-left:32px;border-left:1px solid var(--line)}
+main.pg-pricing .plan.rec{position:relative}
+main.pg-pricing .plan .tag{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);min-height:18px}
+main.pg-pricing .plan.rec .tag{color:var(--em)}
+main.pg-pricing .plan h2{font-size:24px;font-weight:600;letter-spacing:-.015em;color:var(--ink);margin-top:8px}
+main.pg-pricing .plan .for{font-size:14px;color:var(--body);margin-top:4px;line-height:1.55;min-height:44px}
+main.pg-pricing .price{margin-top:24px;display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+main.pg-pricing .price b{font-size:36px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1}
+main.pg-pricing .price span{font-size:13px;color:var(--mute)}
+main.pg-pricing .plan .bill{font-size:12px;color:var(--mute);margin-top:8px;font-variant-numeric:tabular-nums}
+main.pg-pricing .plan ul{list-style:none;margin:24px 0 32px;border-top:1px solid var(--line2)}
+main.pg-pricing .plan li{font-size:14px;line-height:1.5;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line2);display:flex;gap:12px}
+main.pg-pricing .plan li::before{content:"";flex:none;width:8px;height:1px;background:var(--em);margin-top:10px}
+main.pg-pricing .plan .btn{margin-top:auto;align-self:flex-start;min-height:44px}
+main.pg-pricing .illus{font-size:12px;color:var(--mute);margin-top:16px;line-height:1.6}
+main.pg-pricing .illus b{color:var(--amber-ink);font-weight:600}
+main.pg-pricing .band{padding:80px 0}
+main.pg-pricing .tw{overflow-x:auto;border-top:1px solid var(--ink)}
+main.pg-pricing table{width:100%;border-collapse:collapse;min-width:720px;font-size:14px;font-variant-numeric:tabular-nums}
+main.pg-pricing caption{text-align:left}
+main.pg-pricing th,main.pg-pricing td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.5}
+main.pg-pricing thead th{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:16px}
+main.pg-pricing thead th:not(:first-child),main.pg-pricing td{width:22%}
+main.pg-pricing tbody th{font-weight:500;color:var(--ink)}
+main.pg-pricing td{color:var(--body)}
+main.pg-pricing tr.grp th{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-ink);padding-top:24px;border-bottom-color:var(--line2)}
+main.pg-pricing .y{color:var(--em);font-weight:600}
+main.pg-pricing .n{color:var(--faint)}
+main.pg-pricing .faq{display:grid;grid-template-columns:minmax(0,384fr) minmax(0,816fr);column-gap:80px}
+main.pg-pricing .faq .intro p:not(.eyebrow){font-size:16px;line-height:1.6;color:var(--body);margin-top:24px}
+main.pg-pricing .faq .intro .btn{margin-top:32px}
+main.pg-pricing .qs{border-top:1px solid var(--ink)}
+main.pg-pricing details{border-bottom:1px solid var(--line)}
+main.pg-pricing summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.005em;padding:12px 0}
+main.pg-pricing summary::-webkit-details-marker{display:none}
+main.pg-pricing summary::after{content:"+";font-weight:400;font-size:20px;color:var(--mute);flex:none;width:20px;text-align:center}
+main.pg-pricing details[open] summary::after{content:"\2212"}
+main.pg-pricing details p{font-size:14px;line-height:1.65;color:var(--body);padding:0 48px 20px 0;max-width:720px}
+main.pg-pricing details a{color:var(--em)}
+@media (max-width:1279px){
+  main.pg-pricing .ph,main.pg-pricing .faq{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}
+  main.pg-pricing .plan{padding-right:24px}
+  main.pg-pricing .plan + .plan{padding-left:24px}
+}
+@media (max-width:900px){
+  main.pg-pricing .ph,main.pg-pricing .faq{grid-template-columns:minmax(0,1fr);row-gap:24px}
+  main.pg-pricing .ph .ctas{justify-content:flex-start}
+  main.pg-pricing .plans{grid-template-columns:minmax(0,1fr)}
+  main.pg-pricing .plan,main.pg-pricing .plan + .plan{padding:32px 0;border-left:0}
+  main.pg-pricing .plan + .plan{border-top:1px solid var(--line)}
+  main.pg-pricing .plan .for{min-height:0}
+}
+@media (max-width:640px){
+  main.pg-pricing .ph{padding:32px 0}
+  main.pg-pricing .band{padding:64px 0}
+  main.pg-pricing .plan .btn{width:100%}
+  main.pg-pricing details p{padding-right:0}
+}
+</style>
+<main id="main" class="pg-pricing" tabindex="-1">
+  <section class="ph" aria-labelledby="pr-h">
+    <div>
+      <p class="eyebrow">Pricing</p>
+      <h1 id="pr-h">Priced per seat, scoped per fund.</h1>
+      <p class="lede">Every plan includes citation-first memo drafting, the deterministic figure engine, and the flagged-claim review queue. Plans differ in scale, identity controls, and where your data lives.</p>
+    </div>
+    <div class="ctas">
+      <a class="btn primary" href="request-demo.html">Request a demo <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn secondary" href="security.html">Read the security brief</a>
+    </div>
+  </section>
+
+  <section aria-label="Plans">
+    <div class="plans">
+      <article class="plan" aria-labelledby="p-team">
+        <p class="tag">Emerging managers</p>
+        <h2 id="p-team">Team</h2>
+        <p class="for">For first and second funds running a handful of live deals.</p>
+        <p class="price"><b>$2,400</b><span>per seat / year</span></p>
+        <p class="bill">Up to 5 seats · billed annually</p>
+        <ul>
+          <li>Up to 10 active deals</li>
+          <li>Citation-first IC and screening memos</li>
+          <li>Data rooms up to 2,000 pages per deal</li>
+          <li>Email and Google or Microsoft sign-in</li>
+          <li>30-day audit log export</li>
+        </ul>
+        <a class="btn secondary" href="request-demo.html">Request a demo</a>
+      </article>
+      <article class="plan rec" aria-labelledby="p-fund">
+        <p class="tag">Most firms</p>
+        <h2 id="p-fund">Fund</h2>
+        <p class="for">For mid-market PE and VC teams running a full pipeline to IC.</p>
+        <p class="price"><b>$4,800</b><span>per seat / year</span></p>
+        <p class="bill">Unlimited seats · billed annually</p>
+        <ul>
+          <li>Unlimited deals and data-room pages</li>
+          <li>SAML SSO and SCIM provisioning</li>
+          <li>Immutable audit log with SIEM export</li>
+          <li>Memo version history and reviewer sign-off</li>
+          <li>US or EU region pinning</li>
+        </ul>
+        <a class="btn primary" href="request-demo.html">Request a demo</a>
+      </article>
+      <article class="plan" aria-labelledby="p-plat">
+        <p class="tag">Large and multi-strategy</p>
+        <h2 id="p-plat">Platform</h2>
+        <p class="for">For platforms with their own infrastructure and model policies.</p>
+        <p class="price"><b>Custom</b><span>annual agreement</span></p>
+        <p class="bill">Scoped with your security team</p>
+        <ul>
+          <li>Everything in Fund</li>
+          <li>Dedicated VPC deployment</li>
+          <li>Bring your own model keys</li>
+          <li>On-prem data-room connector</li>
+          <li>Customer-managed encryption keys</li>
+        </ul>
+        <a class="btn secondary" href="security.html">Read the security brief</a>
+      </article>
+    </div>
+    <p class="illus"><b>Illustrative pricing.</b> Ledgerline is a fictional product and these figures exist for this demo only. Real terms would be scoped per fund on a call.</p>
+  </section>
+
+  <section class="band" aria-labelledby="cmp-h">
+    <div class="shead">
+      <div>
+        <p class="eyebrow">Feature comparison</p>
+        <h2 class="st" id="cmp-h">What each plan includes</h2>
+      </div>
+      <p class="sub">The memo engine is identical on every plan. The same 142-claim Kestrel memo is drafted, cited and checked the same way on Team as on Platform.</p>
+    </div>
+    <div class="tw" tabindex="0" role="region" aria-labelledby="cmp-h">
+      <table>
+        <thead><tr><th scope="col">Capability</th><th scope="col">Team</th><th scope="col">Fund</th><th scope="col">Platform</th></tr></thead>
+        <tbody>
+          <tr class="grp"><th scope="colgroup" colspan="4">Memos and citations</th></tr>
+          <tr><th scope="row">Citation to exact page or cell</th><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><th scope="row">Deterministic figure recomputation</th><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><th scope="row">Flagged-claim review queue</th><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><th scope="row">Memo templates</th><td>3 standard</td><td>Unlimited, custom</td><td>Unlimited, custom</td></tr>
+          <tr><th scope="row">Version diff and reviewer sign-off</th><td class="n">Not included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr class="grp"><th scope="colgroup" colspan="4">Scale</th></tr>
+          <tr><th scope="row">Seats</th><td>Up to 5</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Active deals</th><td>10</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Pages indexed per deal</th><td>2,000</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr class="grp"><th scope="colgroup" colspan="4">Identity and governance</th></tr>
+          <tr><th scope="row">Google or Microsoft sign-in</th><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><th scope="row">SAML SSO and SCIM</th><td class="n">Not included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><th scope="row">Audit log</th><td>30-day export</td><td>Immutable, SIEM export</td><td>Immutable, SIEM export</td></tr>
+          <tr><th scope="row">Watermarked exports</th><td class="y">Included</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr class="grp"><th scope="colgroup" colspan="4">Infrastructure</th></tr>
+          <tr><th scope="row">Region pinning (US or EU)</th><td class="n">US only</td><td class="y">Included</td><td class="y">Included</td></tr>
+          <tr><th scope="row">Dedicated VPC</th><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
+          <tr><th scope="row">Bring your own model keys</th><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
+          <tr><th scope="row">On-prem data-room connector</th><td class="n">Not included</td><td class="n">Not included</td><td class="y">Included</td></tr>
+          <tr class="grp"><th scope="colgroup" colspan="4">Support</th></tr>
+          <tr><th scope="row">Support</th><td>Email, 1 business day</td><td>Named CSM, 4 business hours</td><td>Named CSM and solutions engineer</td></tr>
+          <tr><th scope="row">Onboarding</th><td>Self-serve</td><td>Two working sessions</td><td>Custom rollout plan</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="faq-h">
+    <div class="faq">
+      <div class="intro">
+        <p class="eyebrow">Questions</p>
+        <h2 class="st" id="faq-h">What buyers ask before the first call</h2>
+        <p>If your question is about data handling, the security brief covers it in more detail.</p>
+        <a class="btn secondary" href="security.html">Read the security brief</a>
+      </div>
+      <div class="qs">
+        <details>
+          <summary>Who counts as a seat?</summary>
+          <p>Anyone who signs in to draft, edit or review memos. Investment committee members who only read approved memos through a shared link do not need a seat.</p>
+        </details>
+        <details>
+          <summary>Can we move from Team to Fund mid-year?</summary>
+          <p>Yes. We prorate the remaining Team term against the Fund plan, and your deals, memos and audit history carry over unchanged.</p>
+        </details>
+        <details>
+          <summary>Do you train models on our data rooms?</summary>
+          <p>No, on any plan. Inference runs on zero-retention endpoints, and each deal's index is isolated. The <a href="security.html#brief">security brief</a> sets out the details.</p>
+        </details>
+        <details>
+          <summary>What does "bring your own model keys" mean?</summary>
+          <p>On Platform, Ledgerline calls models through your own Azure OpenAI or Anthropic account, so inference traffic and spend stay inside your tenancy and your existing agreements.</p>
+        </details>
+        <details>
+          <summary>Is there a pilot?</summary>
+          <p>We run a 30-day pilot on one live or recently closed deal. You bring a redacted CIM and model, and we measure cited-claim coverage against your existing memo.</p>
+        </details>
+        <details>
+          <summary>Are these prices real?</summary>
+          <p>No. Ledgerline is a fictional product built for this demo, and all figures on this page are illustrative.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="pcta-h">
+    <div class="cta-in">
+      <div>
+        <p class="eyebrow">See it on your own materials</p>
+        <h2 id="pcta-h">Scope the right plan on a 30-minute call.</h2>
+        <p>Bring a redacted CIM. We will draft a memo section live and show you every source.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn primary" href="request-demo.html">Request a demo <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn secondary" href="security.html">Read the security brief</a>
+      </div>
+    </div>
+  </section>
+</main>

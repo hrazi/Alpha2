@@ -1,0 +1,113 @@
+<!-- title: Kestrel IC memo history · Ledgerline -->
+<!-- nav: memos -->
+<!-- crumb: <li><a href="deals.html">Deals</a></li><li><a href="workspace.html">Project Kestrel</a></li><li><a href="memo.html">IC memo</a></li><li><span aria-current="page">History</span></li> -->
+<!-- actions: <a class="btn ghost" href="memo.html">Back to editor</a><button type="button" class="btn primary" id="restore-v6">Restore v6</button> -->
+<!-- label: Memo version history -->
+<!-- hint: Read the v6 to v7 diff: emerald underlines are insertions, strikethrough is removed, amber is unverified. -->
+<style>
+main.pg-hist .btn.ghost{display:inline-flex}
+main.pg-hist{padding-bottom:240px}
+main.pg-hist h1{font-size:20px;font-weight:650;letter-spacing:-.015em;line-height:28px}
+main.pg-hist .eb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-ink)}
+main.pg-hist .lede{color:var(--mute)}
+main.pg-hist .lay{display:grid;grid-template-columns:248px minmax(0,1fr);gap:16px;align-items:start}
+main.pg-hist .vl h2,main.pg-hist .df>h2{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:12px 16px;border-bottom:1px solid var(--line)}
+main.pg-hist .vl ol{list-style:none}
+main.pg-hist .vl li{padding:10px 16px;border-bottom:1px solid var(--line2);position:relative}
+main.pg-hist .vl li:last-child{border-bottom:0}
+main.pg-hist .vl li.cur{background:var(--em-t)}
+main.pg-hist .vl li.cmp{background:var(--surface2)}
+main.pg-hist .vl li.cur::before,main.pg-hist .vl li.cmp::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--em)}
+main.pg-hist .vl li.cmp::before{background:var(--dash)}
+main.pg-hist .vl .v{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+main.pg-hist .vl .v b{font-weight:650}
+main.pg-hist .vl .v span{font-size:11.5px;color:var(--mute)}
+main.pg-hist .vl p{font-size:12px;color:var(--ink2)}
+main.pg-hist .vl small{display:block;font-size:11.5px;color:var(--mute)}
+main.pg-hist .rnote{display:none;margin:0;padding:10px 14px;border:1px solid var(--line);border-left:2px solid var(--brass);background:var(--card);border-radius:8px;color:var(--ink2)}
+main.pg-hist .rnote.on{display:block}
+main.pg-hist .leg{display:flex;gap:16px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute)}
+main.pg-hist ins,main.pg-hist .leg .i{text-decoration:underline;text-decoration-color:var(--em);text-decoration-thickness:2px;text-underline-offset:3px;background:var(--em-t);color:var(--em-ink)}
+main.pg-hist del,main.pg-hist .leg .d{text-decoration:line-through;color:var(--mute);text-decoration-color:var(--mute)}
+main.pg-hist .sec{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;padding:18px 20px;border-bottom:1px solid var(--line2)}
+main.pg-hist .sec:last-child{border-bottom:0}
+main.pg-hist .sec h3{font-size:14px;font-weight:650;margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+main.pg-hist .sec .tx{font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.65;color:var(--body);max-width:640px}
+main.pg-hist sup a{font-family:Inter,system-ui,sans-serif;font-size:10px;font-weight:700;color:var(--em);padding:0 2px;display:inline-block;min-width:16px}
+main.pg-hist sup a:hover{text-decoration:underline}
+main.pg-hist .unv{background:var(--amber-t);box-shadow:inset 0 -2px 0 var(--amber-b);color:var(--amber-ink);text-decoration:none}
+main.pg-hist .mg{display:flex;flex-direction:column;gap:8px}
+main.pg-hist .cm{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:12px;background:var(--surface2)}
+main.pg-hist .cm .h{display:flex;gap:6px;align-items:center;font-weight:600;margin-bottom:2px}
+main.pg-hist .cm .h .tm{font-weight:400;color:var(--mute);margin-left:auto}
+main.pg-hist .cm.src{border-left:2px solid var(--em)}
+main.pg-hist .cm.src a{color:var(--em);font-weight:500}
+main.pg-hist .cm.w{border-left:2px solid var(--amber-b);background:var(--amber-t)}
+@media (max-width:1100px){main.pg-hist .sec{grid-template-columns:1fr}}
+@media (max-width:820px){main.pg-hist .lay{grid-template-columns:1fr}}
+</style>
+<main class="wrap pg-hist" id="main">
+  <header>
+    <p class="eb">Project Kestrel · Northwind Robotics</p>
+    <h1>IC memo history</h1>
+    <p class="lede">Comparing v6 (Dec 13, 18:40) with v7 (today, 09:38). 4 sections changed, 6 claims edited, 1 claim added and flagged.</p>
+  </header>
+  <p class="rnote" id="restore-note" role="status">Demo only: restoring v6 would create v8 as a copy of v6 and log it to audit #A-2291. Nothing was changed.</p>
+
+  <div class="lay">
+    <nav class="card vl" aria-label="Versions">
+      <h2>Versions</h2>
+      <ol>
+        <li class="cur"><div class="v"><b>v7</b><span class="num">Dec 14 09:38</span></div><p>Priya Raman · in review</p><small class="num">142 claims · 139 cited · 3 flagged</small></li>
+        <li class="cmp"><div class="v"><b>v6</b><span class="num">Dec 13 18:40</span></div><p>Priya Raman · exported</p><small class="num">141 claims · 139 cited · 2 flagged</small></li>
+        <li><div class="v"><b>v5</b><span class="num">Dec 12 17:15</span></div><p>Marcus Kim</p><small class="num">136 claims · 131 cited</small></li>
+        <li><div class="v"><b>v4</b><span class="num">Dec 11 20:02</span></div><p>Priya Raman</p><small class="num">128 claims · 120 cited</small></li>
+        <li><div class="v"><b>v3</b><span class="num">Dec 10 14:31</span></div><p>Daniel K.</p><small class="num">104 claims · 92 cited</small></li>
+        <li><div class="v"><b>v2</b><span class="num">Dec 8 11:47</span></div><p>Ledgerline AI draft · Daniel K.</p><small class="num">77 claims · 70 cited</small></li>
+        <li><div class="v"><b>v1</b><span class="num">Dec 7 16:20</span></div><p>Outline · Priya Raman</p><small class="num">11 sections · 0 claims</small></li>
+      </ol>
+    </nav>
+
+    <section class="card df" aria-labelledby="diff-h">
+      <h2 id="diff-h">Changes v6 → v7</h2>
+      <div class="leg"><span><span class="i">Inserted</span></span><span><span class="d">Deleted</span></span><span><span class="unv">Unverified</span></span><span>Superscripts open the cited page</span></div>
+
+      <article class="sec">
+        <div><h3>2. Financial profile</h3>
+          <p class="tx">Northwind closed FY24 with ARR of $38.4M, up 64% year over year.<sup><a href="source.html?doc=CIM.pdf&amp;p=14">1</a></sup> Net revenue retention was <del>121%</del> <ins>118%</ins> on the trailing-twelve-month cohort basis<sup><a href="source.html?doc=Financial_Model_v7.xlsx&amp;p=1">2</a></sup>, <ins>restated after Lazard's v7 model moved two pilot customers out of the FY23 base</ins>. Blended gross margin was 61%.<sup><a href="source.html?doc=QoE_Report.pdf&amp;p=9">3</a></sup></p></div>
+        <div class="mg">
+          <div class="cm src"><div class="h">Citation 2 changed</div>Financial_Model_v6.xlsx → <a href="source.html?doc=Financial_Model_v7.xlsx&amp;p=1">Financial_Model_v7.xlsx 'Cohorts'!F18</a></div>
+          <div class="cm"><div class="h"><span class="av" style="background:#7A5F35" aria-hidden="true">MC</span>M. Chen<span class="tm num">09:24</span></div>Good catch on the restatement. Say it in the exec summary too, IC will ask why it dropped.</div>
+        </div>
+      </article>
+
+      <article class="sec">
+        <div><h3>5. Key risks <span class="pill p-warn xs"><span class="d"></span>1 unverified</span></h3>
+          <p class="tx">Concentration remains the primary risk: the top 5 customers are 41% of ARR.<sup><a href="source.html?doc=CIM.pdf&amp;p=31">4</a></sup> <ins><span class="unv">Hardware warranty reserves may be understated. The reserve is 1.1% of hardware revenue, below the 2-3% typical for first-generation warehouse robotics, and Gen-3 arm failure rates are not disclosed.</span></ins><sup><a href="source.html?doc=QoE_Report.pdf&amp;p=9">5</a></sup></p></div>
+        <div class="mg">
+          <div class="cm w"><div class="h">Flagged by Ledgerline AI</div>QoE p.9 states the reserve but not the method. The 2-3% benchmark has no source in the data room.</div>
+          <div class="cm"><div class="h"><span class="av" style="background:#7A5F35" aria-hidden="true">MC</span>M. Chen<span class="tm num">09:26</span></div>Keep it in, but it can't go to IC unverified. Ask Lazard for the methodology.</div>
+        </div>
+      </article>
+
+      <article class="sec">
+        <div><h3>7. Valuation and terms</h3>
+          <p class="tx">Halden leads a $45.0M Series C at $310M pre-money. <del>The investor protections include a full-ratchet anti-dilution provision.</del> <ins>Anti-dilution is broad-based weighted average, with a ratchet on any down round capped at 1.25x.</ins><sup><a href="source.html?doc=CIM.pdf&amp;p=62">6</a></sup></p></div>
+        <div class="mg">
+          <div class="cm"><div class="h"><span class="av" style="background:#7A5F35" aria-hidden="true">MC</span>M. Chen<span class="tm num">09:24</span></div>Matches what we held on Osprey. Fine.</div>
+        </div>
+      </article>
+
+      <article class="sec">
+        <div><h3>1. Recommendation</h3>
+          <p class="tx">We recommend IC approve the investment <del>subject to customer calls</del> <ins>subject to (a) top-10 concentration data from Lazard and (b) a CTO retention package agreed before signing</ins>.</p></div>
+        <div class="mg">
+          <div class="cm src"><div class="h">Linked gaps</div><a href="gaps.html">2 open gaps</a> in the request list to Lazard.</div>
+        </div>
+      </article>
+    </section>
+  </div>
+</main>
+<script>
+(function(){var b=document.getElementById('restore-v6');if(b)b.addEventListener('click',function(){var n=document.getElementById('restore-note');n.classList.add('on');n.scrollIntoView({block:'nearest'})})})();
+</script>

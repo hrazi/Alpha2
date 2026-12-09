@@ -1,0 +1,160 @@
+<!-- title: Data room viewer · Ledgerline -->
+<!-- nav: ask -->
+<!-- crumb: <li><a href="workspace.html">Project Kestrel</a></li><li><a href="workspace.html">Data room</a></li><li><span aria-current="page" id="crumb-doc">CIM.pdf</span></li> -->
+<!-- actions: <a class="btn ghost" href="workspace.html">Ask the data room</a><a class="btn primary" href="memo.html">Open IC memo</a> -->
+<!-- label: Source viewer -->
+<!-- hint: The emerald passage is exactly what the memo cites. Page through, switch documents, or follow a claim back to the memo. -->
+<style>
+main.pg-src .btn.ghost{display:inline-flex}
+main.pg-src{padding-bottom:240px}
+main.pg-src .lay{display:grid;grid-template-columns:220px minmax(0,1fr) 260px;gap:16px;align-items:start}
+main.pg-src .card h2{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:12px 16px;border-bottom:1px solid var(--line)}
+main.pg-src .dlist ul{list-style:none;padding:6px}
+main.pg-src .dlist a{overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:6px 10px;border-radius:6px;color:var(--ink2)}
+main.pg-src .dlist a:hover{background:var(--chip)}
+main.pg-src .dlist a[aria-current]{background:var(--em-t);color:var(--em);font-weight:600}
+main.pg-src .dlist a span{font-size:11px;color:var(--mute);font-weight:400}
+main.pg-src .dlist .fd{font-size:11px;color:var(--mute);padding:8px 10px 2px;font-weight:600}
+main.pg-src .dlist .sub a{padding-left:20px}
+main.pg-src .ctl{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+main.pg-src .ctl .btn{height:40px}
+main.pg-src .ctl .pg{font-size:12.5px;color:var(--ink2);margin:0 4px}
+main.pg-src .ctl .dn{font-weight:650;font-size:14px;margin-right:auto;min-width:0;overflow-wrap:anywhere}
+main.pg-src .ctl a.off{pointer-events:none;opacity:.45}
+main.pg-src .paper{background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 2px rgb(15 23 42/.05);padding:40px 48px 32px;max-width:720px;margin:0 auto;font-family:Georgia,'Times New Roman',serif;color:var(--body);font-size:14px;line-height:1.65}
+main.pg-src .paper .rh{display:flex;justify-content:space-between;gap:12px;font-family:Inter,system-ui,sans-serif;font-size:10.5px;letter-spacing:.04em;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:24px}
+main.pg-src .paper h3{font-family:Inter,system-ui,sans-serif;font-size:17px;font-weight:650;color:var(--ink);letter-spacing:-.01em;margin-bottom:12px}
+main.pg-src .paper h4{font-family:Inter,system-ui,sans-serif;font-size:12px;font-weight:650;color:var(--ink);text-transform:uppercase;letter-spacing:.06em;margin:20px 0 8px}
+main.pg-src .paper p{margin-bottom:12px}
+main.pg-src .paper mark{background:var(--em-t);color:var(--em-ink);box-shadow:0 0 0 2px var(--em-t),inset 0 -2px 0 var(--em);border-radius:2px;padding:0 1px}
+main.pg-src .paper .tw{overflow-x:auto}
+main.pg-src .paper table{width:100%;border-collapse:collapse;font-family:Inter,system-ui,sans-serif;font-size:12px;margin:8px 0 16px;min-width:420px}
+main.pg-src .paper th{text-align:right;font-weight:600;color:var(--mute);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--ink2);padding:6px 8px}
+main.pg-src .paper th:first-child,main.pg-src .paper td:first-child{text-align:left}
+main.pg-src .paper td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--line2)}
+main.pg-src .paper tr.tot td{font-weight:650;border-top:1px solid var(--ink2)}
+main.pg-src .paper tr.hl td{background:var(--em-t);color:var(--em-ink);font-weight:600}
+main.pg-src .paper .fn{font-family:Inter,system-ui,sans-serif;font-size:10.5px;color:var(--mute)}
+main.pg-src .paper .pf{margin-top:28px;border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between;font-family:Inter,system-ui,sans-serif;font-size:10.5px;color:var(--mute)}
+main.pg-src .slide{aspect-ratio:16/9;border:1px solid var(--line);border-radius:4px;padding:28px;display:flex;flex-direction:column;gap:12px;font-family:Inter,system-ui,sans-serif;margin-bottom:8px}
+main.pg-src .slide h3{font-size:20px}
+main.pg-src .xl{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+main.pg-src .xl .fx{display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;flex-wrap:wrap}
+main.pg-src .xl .fx b{background:var(--chip);padding:2px 8px;border-radius:4px}
+main.pg-src .xl .gw{overflow-x:auto}
+main.pg-src .xl table{border-collapse:collapse;font-size:12px;min-width:640px;width:100%}
+main.pg-src .xl tbody td:first-of-type{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+main.pg-src .xl th,main.pg-src .xl td{border:1px solid var(--line2);padding:4px 8px;white-space:nowrap;height:26px}
+main.pg-src .xl thead th,main.pg-src .xl tbody th{background:var(--surface2);color:var(--mute);font-weight:500;font-size:11px;text-align:center}
+main.pg-src .xl td{text-align:right}
+main.pg-src .xl td.t{text-align:left;color:var(--ink2)}
+main.pg-src .xl td.h{font-weight:650;color:var(--ink);text-align:left}
+main.pg-src .xl td.sel{background:var(--em-t);color:var(--em-ink);font-weight:700;outline:2px solid var(--em);outline-offset:-2px}
+main.pg-src .xl .tabs2{display:flex;gap:2px;border-top:1px solid var(--line);background:var(--surface2);padding:0 6px;overflow-x:auto}
+main.pg-src .xl .tabs2 a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;font-size:12px;color:var(--mute);white-space:nowrap}
+main.pg-src .xl .tabs2 a[aria-current]{background:var(--card);color:var(--em);font-weight:650;box-shadow:inset 0 2px 0 var(--em)}
+main.pg-src .rp{display:flex;flex-direction:column;gap:16px}
+main.pg-src .ci{list-style:none}
+main.pg-src .ci li{padding:10px 16px;border-bottom:1px solid var(--line2)}
+main.pg-src .ci li:last-child{border-bottom:0}
+main.pg-src .ci a{display:block;color:var(--ink);font-weight:500}
+main.pg-src .ci a:hover{color:var(--em);text-decoration:underline}
+main.pg-src .ci small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
+main.pg-src .ci .none{color:var(--mute);font-size:12px}
+main.pg-src .meta{padding:6px 16px 12px}
+main.pg-src .meta div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line2);font-size:12px}
+main.pg-src .meta div:last-child{border-bottom:0}
+main.pg-src .meta dt{color:var(--mute)}
+main.pg-src .meta dd{text-align:right;font-weight:500}
+main.pg-src .meta code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}
+@media (max-width:1279px){main.pg-src .lay{grid-template-columns:200px minmax(0,1fr)}main.pg-src .rp{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
+@media (max-width:820px){main.pg-src .lay{grid-template-columns:minmax(0,1fr)}main.pg-src .rp{grid-template-columns:1fr}main.pg-src .paper{padding:24px 18px 20px;font-size:13.5px}main.pg-src .slide{padding:16px;aspect-ratio:auto}}
+</style>
+<main class="wrap pg-src" id="main">
+  <h1 class="sr-only" id="src-h">Data room document viewer</h1>
+  <div class="lay">
+    <nav class="card dlist" aria-label="Data room documents">
+      <h2>Kestrel data room</h2>
+      <ul id="doc-list">
+        <li><a href="source.html?doc=CIM.pdf&amp;p=14" data-doc="CIM.pdf">CIM.pdf<span>Lazard · 86 pages</span></a></li>
+        <li><a href="source.html?doc=Financial_Model_v7.xlsx&amp;p=1" data-doc="Financial_Model_v7.xlsx">Financial_Model_v7.xlsx<span>Lazard · 4 tabs</span></a></li>
+        <li><a href="source.html?doc=Mgmt_Presentation.pptx&amp;p=1" data-doc="Mgmt_Presentation.pptx">Mgmt_Presentation.pptx<span>Northwind · 34 slides</span></a></li>
+        <li><a href="source.html?doc=QoE_Report.pdf&amp;p=9" data-doc="QoE_Report.pdf">QoE_Report.pdf<span>Kroll · 48 pages</span></a></li>
+        <li class="fd">Customer_Contracts/ · 14 files</li>
+        <li class="sub"><a href="source.html?doc=Customer_Contracts/MSA_Halvard_Logistics.pdf&amp;p=1" data-doc="Customer_Contracts/MSA_Halvard_Logistics.pdf">MSA_Halvard_Logistics.pdf<span>22 pages</span></a></li>
+        <li class="sub"><a href="source.html?doc=Customer_Contracts/MSA_Brightway_3PL.pdf&amp;p=1" data-doc="Customer_Contracts/MSA_Brightway_3PL.pdf">MSA_Brightway_3PL.pdf<span>18 pages</span></a></li>
+        <li class="sub"><a href="source.html?doc=Customer_Contracts/Order_Form_Cascade_Grocers.pdf&amp;p=1" data-doc="Customer_Contracts/Order_Form_Cascade_Grocers.pdf">Order_Form_Cascade_Grocers.pdf<span>6 pages · +11 more</span></a></li>
+      </ul>
+    </nav>
+
+    <section aria-labelledby="src-h">
+      <div class="ctl">
+        <span class="dn" id="doc-name">CIM.pdf</span>
+        <a class="btn ghost" id="prev" href="source.html?doc=CIM.pdf&amp;p=13">Previous</a>
+        <span class="pg num" id="pg-of" aria-live="polite">Page 14 of 86</span>
+        <a class="btn ghost" id="next" href="source.html?doc=CIM.pdf&amp;p=15">Next</a>
+      </div>
+      <div id="viewer"></div>
+    </section>
+
+    <aside class="rp">
+      <section class="card" aria-labelledby="ci-h"><h2 id="ci-h">Cited in</h2><ul class="ci" id="cited"></ul></section>
+      <section class="card" aria-labelledby="md-h"><h2 id="md-h">Document</h2><dl class="meta" id="meta"></dl></section>
+    </aside>
+  </div>
+</main>
+<script>
+(function(){
+var D={
+'CIM.pdf':{n:86,by:'Lazard',on:'Nov 28',sha:'3f9a…c41e',hd:'Northwind Robotics · Confidential Information Memorandum · Lazard',unit:'Page'},
+'QoE_Report.pdf':{n:48,by:'Kroll (via Lazard)',on:'Dec 2',sha:'b07d…19a2',hd:'Northwind Robotics · Quality of Earnings Report · Kroll',unit:'Page'},
+'Financial_Model_v7.xlsx':{n:4,by:'Lazard',on:'Dec 9',sha:'e512…7b08',unit:'Tab',xl:1},
+'Mgmt_Presentation.pptx':{n:34,by:'Northwind (via Lazard)',on:'Nov 28',sha:'61c4…d3f0',unit:'Slide',ppt:1},
+'Customer_Contracts/MSA_Halvard_Logistics.pdf':{n:22,by:'Lazard',on:'Dec 1',sha:'9ae0…4b7c',hd:'Master Services Agreement · Northwind Robotics, Inc. and Halvard Logistics LLC',unit:'Page'},
+'Customer_Contracts/MSA_Brightway_3PL.pdf':{n:18,by:'Lazard',on:'Dec 1',sha:'2d6f…e81a',hd:'Master Services Agreement · Northwind Robotics, Inc. and Brightway 3PL, Inc.',unit:'Page'},
+'Customer_Contracts/Order_Form_Cascade_Grocers.pdf':{n:6,by:'Lazard',on:'Dec 1',sha:'c83b…05d9',hd:'Order Form · Northwind Robotics, Inc. and Cascade Grocers Co-op',unit:'Page'}};
+var CITE={
+'CIM.pdf|14':[['FY24 ARR of $38.4M, up 64% year over year','Memo §2 Financial profile · citation 1'],['Northwind is a $38.4M ARR warehouse-automation platform','Memo §0 Executive summary']],
+'CIM.pdf|31':[['Top 5 customers are 41% of ARR','Memo §5 Key risks · citation 4']],
+'CIM.pdf|62':[['Ratchet on down round capped at 1.25x','Memo §7 Valuation and terms · citation 6']],
+'QoE_Report.pdf|9':[['Blended gross margin of 61%','Memo §2 Financial profile · citation 3'],['Hardware warranty reserves may be understated (flagged)','Memo §5 Key risks · citation 5']],
+'Financial_Model_v7.xlsx|1':[['NRR of 118% on a TTM cohort basis','Memo §2 Financial profile · citation 2']]};
+var q=new URLSearchParams(location.search),doc=q.get('doc')||'CIM.pdf';if(!D[doc])doc='CIM.pdf';var d=D[doc],p=parseInt(q.get('p'),10);if(!(p>=1&&p<=d.n))p=doc==='CIM.pdf'&&!q.get('p')?14:1;
+var e=function(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')},u=function(x){return 'source.html?doc='+encodeURIComponent(doc).replace(/%2F/g,'/')+'&p='+x};
+var tbl=function(h,rows,cls){return '<div class="tw"><table><thead><tr>'+h.map(function(x){return '<th scope="col">'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r,i){return '<tr'+(cls&&cls[i]?' class="'+cls[i]+'"':'')+'>'+r.map(function(c){return '<td class="num">'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'};
+var B={
+'CIM.pdf|14':'<h3>4.1 Financial overview</h3><p>Northwind has scaled from a hardware-led systems integrator into a recurring software and robotics-as-a-service platform. Recurring revenue now accounts for 78% of total revenue, up from 54% in FY22, as customers shift from capital purchases to multi-year subscription contracts bundling fleet orchestration software, maintenance and hardware refresh.</p><p><mark>Annual recurring revenue reached $38.4M at the close of FY24, up 64% year over year from $23.4M</mark>, driven by expansion across the existing 3PL base and eleven new enterprise logos, including two top-20 US grocers.</p><h4>Exhibit 14 · Summary financials ($M, fiscal years ending Dec 31)</h4>'+tbl(['','FY22','FY23','FY24','FY25E'],[['ARR','14.1','23.4','38.4','57.0'],['ARR growth','—','66%','64%','48%'],['Total revenue','19.8','28.6','41.2','58.9'],['Gross margin','52%','57%','61%','63%'],['Adj. EBITDA','(9.4)','(7.1)','(3.8)','1.6']],[0,0,'hl',0,0])+'<p class="fn">Source: Company management accounts; FY22 to FY24 reviewed by Kroll. FY25E reflects the management case. ARR is contracted recurring revenue annualised at period end.</p><p>Management expects the mix shift to continue as the Orbit fleet software is sold standalone into sites running third-party robots, a motion that carried 72% gross margin in its first two quarters.</p>',
+'CIM.pdf|31':'<h3>6.2 Customer concentration</h3><p>Northwind serves 64 enterprise customers across third-party logistics, grocery, and general merchandise distribution. Relationships are typically governed by three- to five-year master services agreements with site-level order forms, which the Company believes creates meaningful switching costs once a site is commissioned.</p><h4>Exhibit 31 · Top five customers by FY24 ARR</h4>'+tbl(['Customer','Segment','Sites','FY24 ARR ($M)','% of ARR'],[['Halvard Logistics','3PL','9','5.6','14.6%'],['Brightway 3PL','3PL','7','3.9','10.2%'],['Cascade Grocers','Grocery','5','2.4','6.3%'],['Meridian Home','General merch.','4','2.0','5.2%'],['Tollan Supply','3PL','3','1.8','4.7%'],['<b>Top five</b>','','28','<b>15.7</b>','<b>41.0%</b>']],[0,0,0,0,0,'hl tot'])+'<p class="fn">Customers 6 to 10 are not individually disclosed. No other customer exceeds 4% of FY24 ARR.</p><p>Halvard Logistics has expanded from a single pilot site in FY21 to nine commissioned sites and renewed its MSA in October 2026 for a further five-year term.</p>',
+'CIM.pdf|62':'<h3>9.3 Proposed terms</h3><p>The Company is seeking a $45.0M Series C at a $310M pre-money valuation, with an option to admit up to $10.0M from existing investors.</p><p><mark>Anti-dilution protection will be broad-based weighted average, with any ratchet applicable to a down round capped at 1.25x the Series C issue price.</mark> Series C holders will rank pari passu with Series B on liquidation, with a 1.0x non-participating preference.</p><p>The lead investor will be entitled to one board seat and one observer seat.</p>',
+'QoE_Report.pdf|9':'<h3>3.4 Gross margin and warranty</h3><p>We reviewed gross margin by revenue stream for FY23 and FY24, reconciling cost of revenue to the general ledger and to supplier invoices for the ten largest hardware purchase orders.</p>'+tbl(['Revenue stream','FY23 GM','FY24 GM','FY24 rev ($M)'],[['Software subscriptions','79%','81%','17.9'],['Robotics-as-a-service','48%','53%','14.2'],['Hardware and installation','31%','29%','9.1'],['Blended','57%','61%','41.2']],[0,0,0,'hl tot'])+'<p><mark>Adjusted blended gross margin was 61% in FY24</mark>, after reclassifying $0.6M of field-engineering labour from operating expenses into cost of revenue.</p><p>The Company maintains a <mark>warranty reserve equal to 1.1% of hardware revenue</mark>. Management indicated the rate reflects historical claims experience on Gen-2 units. We did not receive claims data for Gen-3 arms, deployed from Q2 FY24, and have not assessed the adequacy of the reserve for this product line.</p><p class="fn">Kroll performed agreed-upon procedures only. This is not an audit opinion.</p>'};
+var SEC={'CIM.pdf':[[1,'Executive summary'],[11,'Financial overview'],[25,'Customers and go-to-market'],[41,'Product and technology'],[56,'Market opportunity'],[71,'Transaction and appendices']],
+'QoE_Report.pdf':[[1,'Scope and procedures'],[6,'Revenue and margin'],[18,'Net working capital'],[30,'Debt-like items'],[40,'Appendices']]};
+var P=['The Company recognises subscription revenue ratably over the contract term, with hardware recognised on commissioning acceptance at each site.','Management attributes the improvement primarily to fleet utilisation, which rose from 71% to 83% across sites live for more than twelve months.','Northwind\'s Orbit orchestration layer coordinates mixed fleets of autonomous mobile robots and fixed picking cells, exposing a single API to the customer\'s warehouse management system.','Sales cycles for new enterprise logos averaged 7.5 months in FY24, down from 9.1 months in FY23, as reference sites in the 3PL segment shortened proof-of-concept periods.','The addressable market for warehouse automation in North America is estimated at $18B, of which software and services represent roughly a third.','Capital expenditure on the robotics-as-a-service fleet is funded through a $25M asset-backed facility, of which $14.2M was drawn at year end.','Headcount was 312 at period end, of whom 141 sit in engineering and 58 in field deployment and support.'];
+function sec(){var s=SEC[doc]||[[1,'Terms and conditions']],t=s[0][1];s.forEach(function(x){if(p>=x[0])t=x[1]});return t}
+function gen(){var a=(p*3)%P.length,b=(p*5+2)%P.length,c=(p*7+4)%P.length;if(b===a)b=(b+1)%P.length;if(c===a||c===b)c=(c+3)%P.length;
+var h='<h3>'+e(sec())+'</h3><p>'+P[a]+'</p><p>'+P[b]+'</p>';if(p%3===0)h+=tbl(['','FY23','FY24','Change'],[['Customers','49','64','+15'],['Sites live','118','171','+53'],['Robots deployed','2,840','4,310','+52%']]);return h+'<p>'+P[c]+'</p>'}
+function page(){var k=doc+'|'+p;return '<article class="paper"><div class="rh"><span>'+e(d.hd)+'</span><span class="num">'+p+'</span></div>'+(B[k]||gen())+'<div class="pf"><span>Strictly private and confidential</span><span class="num">Page '+p+' of '+d.n+'</span></div></article>'}
+function slide(){var t=['Northwind Robotics · Management presentation','Who we are','Orbit platform','Customer journey','FY24 in numbers','Go-to-market'][p%6];
+return '<article class="paper"><div class="rh"><span>Mgmt_Presentation.pptx · Northwind Robotics</span><span class="num">Slide '+p+'</span></div><div class="slide"><h3>'+t+'</h3><p>'+P[p%P.length]+'</p><p style="color:var(--mute)">'+P[(p+3)%P.length]+'</p></div>'+(p===22?'<p class="fn">Org chart: CEO Anika Sorensen, CTO and co-founder Tomas Lind, CFO Ruth Abara. No equity or retention terms are shown.</p>':'')+'</article>'}
+function xl(){var tabs=['Cohorts','P&L','ARR bridge','Assumptions'],tab=tabs[p-1],L='ABCDEFGH',rows;
+if(p===1){rows=[['h','Annual cohort analysis · TTM basis ($M)'],[],['h','Cohort','Logos','Start ARR','ARR FY24','NRR','Gross churn','Notes'],
+['t','FY20','6','2.1','4.4','124%','3.1%','Pilot cohort'],['t','FY21','11','3.8','7.2','121%','4.0%',''],['t','FY22','14','5.2','8.6','117%','5.2%',''],['t','FY23','17','7.4','8.0','108%','6.8%','Two pilots removed v7'],['t','FY24','16','10.2','10.2','n/a','n/a','New'],[],
+['h','Retention summary'],['t','Opening ARR (FY23)','','','','23.4'],['t','Expansion','','','','6.8'],['t','Contraction','','','','(1.1)'],['t','Churn','','','','(1.5)'],['t','Ending ARR, existing','','','','27.6'],['t','Check: ties to ARR bridge tab','','','','OK'],[],['h','Net revenue retention','','','','','118%','=E15/E11'],['t','Gross revenue retention','','','','','93.6%'],[],['t','Source: Company billing system export, 30 Nov 2026'],[]]}
+else{rows=[['h',tab+' ($M)'],[],['h','Line','FY22','FY23','FY24','FY25E']];for(var i=0;i<14;i++)rows.push(['t',['Revenue','Cost of revenue','Gross profit','R&D','S&M','G&A','EBITDA','D&A','Capex','Opening ARR','New logo','Expansion','Churn','Closing ARR'][i],(10+i*1.7).toFixed(1),(14+i*2.1).toFixed(1),(19+i*2.6).toFixed(1),(25+i*3.2).toFixed(1)])}
+var f=p===1?'<span><b>F18</b></span><span>=E15/E11</span><span style="color:var(--mute)">→ 118%</span>':'<span><b>A1</b></span><span>'+e(tab)+'</span>';
+var h='<article class="xl" aria-label="Spreadsheet '+e(tab)+' tab"><div class="fx">'+f+'</div><div class="gw"><table><thead><tr><th scope="col"></th>'+L.split('').map(function(c){return '<th scope="col">'+c+'</th>'}).join('')+'</tr></thead><tbody>';
+rows.forEach(function(r,i){var n=i+1;h+='<tr><th scope="row">'+n+'</th>';for(var j=0;j<8;j++){var v=r[j+1]||'',cls=(j===0||!/^[(\d-]/.test(v))?(r[0]==='h'?'h':'t'):'num';if(p===1&&n===18&&j===5)cls+=' sel';h+='<td class="'+cls+'">'+e(v)+'</td>'}h+='</tr>'});
+h+='</tbody></table></div><nav class="tabs2" aria-label="Sheets">'+tabs.map(function(t,i){return '<a href="'+u(i+1)+'"'+(i+1===p?' aria-current="page"':'')+'>'+e(t)+'</a>'}).join('')+'</nav></article>';return h}
+document.getElementById('viewer').innerHTML=d.xl?xl():d.ppt?slide():page();
+var sl=document.querySelector('main.pg-src td.sel');if(sl){var g=sl.closest('.gw');if(sl.offsetLeft+sl.offsetWidth>g.clientWidth)g.scrollLeft=sl.offsetLeft-g.clientWidth/2}
+document.getElementById('doc-name').textContent=doc.split('/').pop();document.getElementById('crumb-doc').textContent=doc.split('/').pop();
+document.title=doc.split('/').pop()+(d.xl?'':' p.'+p)+' · Ledgerline';
+document.getElementById('pg-of').textContent=d.unit+' '+p+' of '+d.n+(d.xl?' · '+['Cohorts','P&L','ARR bridge','Assumptions'][p-1]:'');
+var pv=document.getElementById('prev'),nx=document.getElementById('next');pv.href=u(Math.max(1,p-1));nx.href=u(Math.min(d.n,p+1));
+if(p<=1){pv.classList.add('off');pv.setAttribute('aria-disabled','true')}if(p>=d.n){nx.classList.add('off');nx.setAttribute('aria-disabled','true')}
+document.querySelectorAll('#doc-list a').forEach(function(a){if(a.dataset.doc===doc)a.setAttribute('aria-current','page')});
+var c=CITE[doc+'|'+p];document.getElementById('cited').innerHTML=c?c.map(function(x){return '<li><a href="memo.html">'+e(x[0])+'</a><small>Kestrel IC memo v7 · '+e(x[1])+'</small></li>'}).join(''):'<li class="none">No memo claims cite this '+d.unit.toLowerCase()+' yet.</li>';
+var m=[['Uploaded by',d.by],['Uploaded',d.on+', 2026'],[d.xl?'Tabs':d.ppt?'Slides':'Pages',String(d.n)],['SHA-256','<code>'+d.sha+'</code>'],['Status','<span class="pill p-ok xs"><span class="d"></span>Indexed</span>']];
+document.getElementById('meta').innerHTML=m.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+(x[0]==='SHA-256'||x[0]==='Status'?x[1]:e(x[1]))+'</dd></div>'}).join('');
+})();
+</script>

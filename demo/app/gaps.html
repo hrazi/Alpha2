@@ -1,0 +1,170 @@
+<!-- title: Information gaps · Ledgerline -->
+<!-- nav: gaps -->
+<!-- crumb: <li><a href="home.html">Fund IV</a></li><li><span aria-current="page">Information gaps</span></li> -->
+<!-- actions: <a class="btn ghost" href="workspace.html">Ask the data room</a><a class="btn primary" href="#request">Review request list</a> -->
+<!-- label: Information gaps -->
+<!-- hint: Filter by deal or status, then scroll to the request list and send it to Lazard. -->
+<style>
+main.pg-gaps .btn.ghost{display:inline-flex}
+main.pg-gaps{padding-bottom:240px}
+main.pg-gaps h1{font-size:20px;font-weight:650;letter-spacing:-.015em;line-height:28px}
+main.pg-gaps .eb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-ink)}
+main.pg-gaps .lede{color:var(--mute);max-width:680px}
+main.pg-gaps .flt{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+main.pg-gaps .flt .g{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+main.pg-gaps .flt .lb{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600;margin-right:2px}
+main.pg-gaps .chip{height:40px;padding:0 12px}
+main.pg-gaps .chip[aria-pressed=true]{background:var(--em-t);border-color:var(--em-o);color:var(--em)}
+main.pg-gaps .cnt{margin-left:auto;color:var(--mute);font-size:12px}
+main.pg-gaps .list{list-style:none}
+main.pg-gaps .gi{display:grid;grid-template-columns:minmax(0,1fr) 220px 150px;gap:16px;padding:14px 16px;border-bottom:1px solid var(--line2)}
+main.pg-gaps .gi:last-child{border-bottom:0}
+main.pg-gaps .gi[hidden]{display:none}
+main.pg-gaps .gq{font-weight:600;color:var(--ink);font-size:13.5px}
+main.pg-gaps .why{color:var(--ink2);margin-top:2px}
+main.pg-gaps .tg{display:flex;gap:6px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+main.pg-gaps .dl{font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+main.pg-gaps .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+main.pg-gaps .src a{color:var(--em);font-weight:500;display:inline-flex;align-items:center;min-height:32px}
+main.pg-gaps .src a:hover{text-decoration:underline}
+main.pg-gaps .src span{display:block;font-size:12px;color:var(--mute)}
+main.pg-gaps .own{display:flex;flex-direction:column;gap:4px;font-size:12px}
+main.pg-gaps .own .ppl{display:flex;gap:6px;align-items:center}
+main.pg-gaps .age{color:var(--mute)}
+main.pg-gaps .age.old{color:var(--amber);font-weight:600}
+main.pg-gaps .empty{padding:24px 16px;color:var(--mute)}
+main.pg-gaps .req{scroll-margin-top:72px}
+main.pg-gaps .rh{display:flex;gap:16px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+main.pg-gaps .rh h2{font-size:15px;font-weight:650}
+main.pg-gaps .rh p{color:var(--mute);font-size:12px}
+main.pg-gaps .to{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:12px}
+main.pg-gaps .to b{display:block;color:var(--ink);font-size:12.5px}
+main.pg-gaps .items{list-style:none;padding:6px 8px}
+main.pg-gaps .items label{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:6px;cursor:pointer;min-height:40px}
+main.pg-gaps .items label:hover{background:var(--surface2)}
+main.pg-gaps .items input{width:18px;height:18px;margin-top:1px;accent-color:var(--em);flex:none}
+main.pg-gaps .items .ref{display:block;font-size:11.5px;color:var(--mute)}
+main.pg-gaps .rf{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+main.pg-gaps .rf .btn{height:40px}
+main.pg-gaps .rf .btn.sent{background:var(--em-t);color:var(--em);box-shadow:inset 0 0 0 1px var(--em-o)}
+main.pg-gaps .rf small{color:var(--mute)}
+main.pg-gaps .alog{list-style:none;padding:4px 16px 12px;font-size:12px;color:var(--ink2)}
+main.pg-gaps .alog li{padding:6px 0;border-top:1px solid var(--line2);display:flex;gap:10px}
+main.pg-gaps .alog .ts{color:var(--mute);flex:none;width:44px}
+main.pg-gaps .alog h3{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:8px 0 4px}
+@media (max-width:820px){main.pg-gaps .gi{grid-template-columns:1fr;gap:8px}main.pg-gaps .cnt{margin-left:0;width:100%}main.pg-gaps .to{margin-left:0}}
+</style>
+<main class="wrap pg-gaps" id="main">
+  <header>
+    <p class="eb">Halden Capital · Fund IV Growth Equity</p>
+    <h1>Information gaps</h1>
+    <p class="lede">Questions the data room could not fully answer. Ledgerline records where it looked, so the request to the banker cites the exact page that falls short.</p>
+  </header>
+
+  <div class="flt" role="group" aria-label="Filter gaps">
+    <div class="g"><span class="lb">Deal</span>
+      <button type="button" class="chip" data-f="deal" data-v="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-f="deal" data-v="kestrel" aria-pressed="false">Kestrel</button>
+      <button type="button" class="chip" data-f="deal" data-v="heron" aria-pressed="false">Heron</button>
+    </div>
+    <div class="g"><span class="lb">Status</span>
+      <button type="button" class="chip" data-f="st" data-v="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-f="st" data-v="missing" aria-pressed="false">Missing</button>
+      <button type="button" class="chip" data-f="st" data-v="partial" aria-pressed="false">Partial</button>
+      <button type="button" class="chip" data-f="st" data-v="answered" aria-pressed="false">Answered</button>
+    </div>
+    <span class="cnt num" id="gap-count" aria-live="polite">7 of 7 gaps</span>
+  </div>
+
+  <section class="card" aria-label="Gap list">
+    <ul class="list" id="gap-list">
+      <li class="gi" data-deal="kestrel" data-st="partial">
+        <div><div class="tg"><span class="dl">Kestrel</span><span class="pill p-gray xs"><span class="d"></span>Partial</span></div>
+          <p class="gq">Customer concentration by ARR for the top 10 customers</p>
+          <p class="why">IC needs to size downside if one 3PL churns; the top 5 alone are 41% of ARR.</p></div>
+        <div class="src"><span class="k">Source checked</span><a href="source.html?doc=CIM.pdf&amp;p=31">CIM.pdf · p.31</a><span>Gives the top 5 only</span></div>
+        <div class="own"><span class="k">Owner</span><span class="ppl"><span class="av" style="background:#0F5D4C" aria-hidden="true">PR</span>Priya Raman</span><span class="age old num">Open 6 days</span></div>
+      </li>
+      <li class="gi" data-deal="kestrel" data-st="missing">
+        <div><div class="tg"><span class="dl">Kestrel</span><span class="pill p-warn xs"><span class="d"></span>Missing</span></div>
+          <p class="gq">Churned logo list, FY23 to FY24</p>
+          <p class="why">NRR of 118% cannot be reconciled to gross churn without the logos that left.</p></div>
+        <div class="src"><span class="k">Source checked</span><a href="source.html?doc=Financial_Model_v7.xlsx&amp;p=1">Financial_Model_v7.xlsx · Cohorts</a><span>Net figures only, no logos</span></div>
+        <div class="own"><span class="k">Owner</span><span class="ppl"><span class="av" style="background:#334155" aria-hidden="true">DK</span>Daniel K.</span><span class="age old num">Open 5 days</span></div>
+      </li>
+      <li class="gi" data-deal="kestrel" data-st="missing">
+        <div><div class="tg"><span class="dl">Kestrel</span><span class="pill p-warn xs"><span class="d"></span>Missing</span></div>
+          <p class="gq">Deferred revenue roll-forward, FY23 to YTD</p>
+          <p class="why">Multi-year prepaid software contracts may flatter FY24 cash conversion.</p></div>
+        <div class="src"><span class="k">Source checked</span><a href="source.html?doc=QoE_Report.pdf&amp;p=12">QoE_Report.pdf · p.12</a><span>Balance only, no roll-forward</span></div>
+        <div class="own"><span class="k">Owner</span><span class="ppl"><span class="av" style="background:#334155" aria-hidden="true">MK</span>Marcus Kim</span><span class="age num">Open 3 days</span></div>
+      </li>
+      <li class="gi" data-deal="kestrel" data-st="partial">
+        <div><div class="tg"><span class="dl">Kestrel</span><span class="pill p-gray xs"><span class="d"></span>Partial</span></div>
+          <p class="gq">Hardware warranty reserve methodology</p>
+          <p class="why">Reserve is 1.1% of hardware revenue; failure rates on Gen-3 arms suggest it may be light.</p></div>
+        <div class="src"><span class="k">Source checked</span><a href="source.html?doc=QoE_Report.pdf&amp;p=9">QoE_Report.pdf · p.9</a><span>States the reserve, not the method</span></div>
+        <div class="own"><span class="k">Owner</span><span class="ppl"><span class="av" style="background:#0F5D4C" aria-hidden="true">PR</span>Priya Raman</span><span class="age num">Open 2 days</span></div>
+      </li>
+      <li class="gi" data-deal="kestrel" data-st="missing">
+        <div><div class="tg"><span class="dl">Kestrel</span><span class="pill p-warn xs"><span class="d"></span>Missing</span></div>
+          <p class="gq">Key-person retention for the CTO</p>
+          <p class="why">The motion-planning stack is largely one founder's work; unvested equity post-close is unknown.</p></div>
+        <div class="src"><span class="k">Source checked</span><a href="source.html?doc=Mgmt_Presentation.pptx&amp;p=22">Mgmt_Presentation.pptx · slide 22</a><span>Org chart only</span></div>
+        <div class="own"><span class="k">Owner</span><span class="ppl"><span class="av" style="background:#334155" aria-hidden="true">JD</span>Jane Doyle</span><span class="age num">Open 1 day</span></div>
+      </li>
+      <li class="gi" data-deal="heron" data-st="missing">
+        <div><div class="tg"><span class="dl">Heron</span><span class="pill p-warn xs"><span class="d"></span>Missing</span></div>
+          <p class="gq">Payer mix by clinic segment</p>
+          <p class="why">Medicaid-heavy clinics carry higher denial rates, which drives Corvid's take rate.</p></div>
+        <div class="src"><span class="k">Source checked</span><a href="deal.html?d=heron">Heron data room · CIM p.18</a><span>Aggregate mix only</span></div>
+        <div class="own"><span class="k">Owner</span><span class="ppl"><span class="av" style="background:#334155" aria-hidden="true">MK</span>Marcus Kim</span><span class="age num">Open 4 days</span></div>
+      </li>
+      <li class="gi" data-deal="heron" data-st="answered">
+        <div><div class="tg"><span class="dl">Heron</span><span class="pill p-ok xs"><span class="d"></span>Answered</span></div>
+          <p class="gq">Change-of-control terms in top clinic-group contracts</p>
+          <p class="why">Three of the top 10 groups could terminate on a sale; confirmed none can.</p></div>
+        <div class="src"><span class="k">Answered by</span><a href="deal.html?d=heron">Heron · Contracts/MSA_Summit.pdf p.7</a><span>Answered Dec 11</span></div>
+        <div class="own"><span class="k">Owner</span><span class="ppl"><span class="av" style="background:#334155" aria-hidden="true">MK</span>Marcus Kim</span><span class="age num">Closed</span></div>
+      </li>
+    </ul>
+    <p class="empty" id="gap-empty" hidden>No gaps match these filters.</p>
+  </section>
+
+  <section class="card req" id="request" aria-labelledby="req-h">
+    <div class="rh">
+      <div><h2 id="req-h">Request list to Lazard</h2><p>Drafted from the open Kestrel gaps. Each item cites the page that falls short.</p></div>
+      <div class="to"><span class="av" style="background:#334155" aria-hidden="true">EV</span><span><b>Elise Varga</b>Lazard · sell-side banker</span></div>
+    </div>
+    <ul class="items">
+      <li><label><input type="checkbox" checked> <span>Top 10 customers by FY24 ARR, with contract end dates<span class="ref">Extends CIM.pdf p.31 (top 5 only)</span></span></label></li>
+      <li><label><input type="checkbox" checked> <span>Churned logo list FY23 and FY24, with ARR at churn<span class="ref">Financial_Model_v7.xlsx, Cohorts tab, net figures only</span></span></label></li>
+      <li><label><input type="checkbox" checked> <span>Monthly deferred revenue roll-forward, Jan FY23 to Nov FY26<span class="ref">QoE_Report.pdf p.12</span></span></label></li>
+      <li><label><input type="checkbox" checked> <span>Warranty reserve methodology and Gen-3 field failure rates<span class="ref">QoE_Report.pdf p.9 (partial)</span></span></label></li>
+      <li><label><input type="checkbox"> <span>CTO equity schedule and any retention arrangements post-close<span class="ref">Mgmt_Presentation.pptx slide 22. Sensitive, consider asking management directly.</span></span></label></li>
+    </ul>
+    <div class="rf">
+      <button type="button" class="btn primary" id="send-req">Send request list to banker</button>
+      <small id="req-n" class="num">4 items selected · sent from Halden's Ledgerline workspace, logged to audit #A-2291</small>
+    </div>
+    <ul class="alog" id="req-act" aria-live="polite">
+      <li><h3>Activity</h3></li>
+      <li><span class="ts num">09:31</span><span>Ledgerline AI drafted 5 request items from open gaps</span></li>
+      <li><span class="ts num">09:36</span><span>Priya Raman unchecked the CTO item for review</span></li>
+    </ul>
+  </section>
+</main>
+<script>
+(function(){var m=document.querySelector('main.pg-gaps'),f={deal:'all',st:'all'};
+function apply(){var n=0,g=m.querySelectorAll('.gi');g.forEach(function(x){var ok=(f.deal==='all'||x.dataset.deal===f.deal)&&(f.st==='all'||x.dataset.st===f.st);x.hidden=!ok;if(ok)n++});
+document.getElementById('gap-count').textContent=n+' of '+g.length+' gaps';document.getElementById('gap-empty').hidden=n>0}
+m.querySelectorAll('.chip[data-f]').forEach(function(b){b.addEventListener('click',function(){f[b.dataset.f]=b.dataset.v;
+m.querySelectorAll('.chip[data-f="'+b.dataset.f+'"]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});apply()})});
+var boxes=m.querySelectorAll('.items input'),cnt=document.getElementById('req-n');
+function c(){var k=0;boxes.forEach(function(x){if(x.checked)k++});cnt.textContent=k+' items selected · sent from Halden\'s Ledgerline workspace, logged to audit #A-2291';return k}
+boxes.forEach(function(x){x.addEventListener('change',c)});
+var s=document.getElementById('send-req');s.addEventListener('click',function(){if(s.classList.contains('sent'))return;var k=c();
+s.textContent='Sent to Lazard · 09:42 (demo)';s.classList.remove('primary');s.classList.add('ghost','sent');s.setAttribute('aria-disabled','true');
+var li=document.createElement('li');li.innerHTML='<span class="ts num">09:42</span><span>Priya Raman sent '+k+' request items to Elise Varga, Lazard (demo, nothing was sent)</span>';document.getElementById('req-act').appendChild(li)});
+})();
+</script>
