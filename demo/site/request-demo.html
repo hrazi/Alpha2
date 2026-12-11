@@ -1,6 +1,6 @@
 <!-- title: Request a demo · Ledgerline -->
 <!-- label: Request a demo -->
-<!-- hint: Fill in the form and submit. Nothing is sent; you get a thank-you state with links into the product. -->
+<!-- hint: Fill in the form and submit. Your request is emailed to the Ledgerline team; you then get a thank-you state with links into the product. -->
 <style>
 main.pg-rd{padding-bottom:220px}
 main.pg-rd .grid{display:grid;grid-template-columns:minmax(0,528fr) minmax(0,672fr);column-gap:80px;padding-top:56px;align-items:start}
@@ -91,14 +91,15 @@ main.pg-rd .thanks .ctas{margin-top:32px}
             <textarea id="rd-want" name="want" placeholder="For example: how flagged claims are reviewed before IC, or how the QoE ties to the model."></textarea></div>
           <div class="sub2">
             <button class="btn primary" type="submit">Request a demo <span class="arrow" aria-hidden="true">→</span></button>
-            <small>Demo site: nothing is sent or stored.</small>
+            <small id="rd-note">Your details are emailed to the Ledgerline team and used only to reply to this request.</small>
           </div>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
         </form>
       </div>
       <div class="thanks" id="rd-thanks" hidden tabindex="-1">
         <p class="eyebrow">Request received</p>
         <h2 id="rd-th"></h2>
-        <p>In the real product, a solutions engineer would reply within one business day. Until then, explore the demo workspace for Project Kestrel.</p>
+<p>We reply within one business day. Until then, explore the demo workspace for Project Kestrel.</p>
         <div class="ctas">
           <a class="btn primary" href="index.html">Take the product tour <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn secondary" href="workspace.html">Open the deal workspace</a>
@@ -113,10 +114,19 @@ main.pg-rd .thanks .ctas{margin-top:32px}
   f.querySelector('[type=submit]').addEventListener('click',function(){f.classList.add('tried');});
   f.addEventListener('submit',function(e){
     e.preventDefault();
+    var btn=f.querySelector('[type=submit]'),note=document.getElementById('rd-note'),orig=note.textContent;
     var name=(f.elements.name.value||'').trim().split(/\s+/)[0]||'there';
-    document.getElementById('rd-th').textContent='Thanks, '+name+'. This is a demo, so nothing was sent.';
-    document.getElementById('rd-formwrap').hidden=true;
-    t.hidden=false;t.focus();
+    var data={_subject:'Ledgerline demo request: '+f.elements.firm.value,_template:'table',_captcha:'false'};
+    ['name','email','firm','role','size','want','_honey'].forEach(function(k){data[k]=f.elements[k].value;});
+    btn.disabled=true;note.textContent='Sending…';
+    fetch('https://formsubmit.co/ajax/haider@hrazi.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'failed');});})
+      .then(function(){
+        document.getElementById('rd-th').textContent='Thanks, '+name+'. Your request has been sent.';
+        document.getElementById('rd-formwrap').hidden=true;
+        t.hidden=false;t.focus();
+      })
+      .catch(function(){btn.disabled=false;note.textContent='Could not send your request. Please try again in a moment.';setTimeout(function(){note.textContent=orig;},6000);});
   });
 })();
 </script>
